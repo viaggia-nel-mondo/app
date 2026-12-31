@@ -1,0 +1,16 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"><aapt:attr name="android:drawable"><vector android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+<path android:fillColor="#CFC2B4" android:pathData="M54,20 A26,26 0 0 1 80,46 V62 A26,26 0 0 1 28,62 V46 A26,26 0 0 1 54,20 Z" />
+<path android:fillColor="#FFFFFF" android:pathData="M54,21.5 A24.5,24.5 0 0 1 78.5,46 V62 A24.5,24.5 0 0 1 29.5,62 V46 A24.5,24.5 0 0 1 54,21.5 Z" />
+<group><clip-path android:pathData="M54,26 A20,20 0 0 1 74,46 V62 A20,20 0 0 1 34,62 V46 A20,20 0 0 1 54,26 Z" />
+<path android:pathData="M34,26H74V82H34Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="54" android:endX="54" android:startY="26" android:endY="70"><item android:offset="0" android:color="#14225A" /><item android:offset="0.5" android:color="#4A5FC1" /><item android:offset="0.82" android:color="#FF9E7A" /><item android:offset="1" android:color="#FFD9A0" /></gradient></aapt:attr></path>
+<group android:name="sole" android:translateY="17"><path android:fillColor="#F0432E" android:pathData="M50,51.5 A9.5,9.5 0 1 1 50,70.5 A9.5,9.5 0 1 1 50,51.5 Z" /></group>
+<path android:pathData="M54,64 A62,62 0 0 1 116,126 H-8 A62,62 0 0 1 54,64 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="54" android:endX="54" android:startY="64" android:endY="83"><item android:offset="0" android:color="#2F7FC4" /><item android:offset="1" android:color="#0E2350" /></gradient></aapt:attr></path>
+<path android:strokeColor="#BFE6FF" android:strokeWidth="1.4" android:pathData="M54,64 A62,62 0 0 1 116,126 M54,64 A62,62 0 0 0 -8,126" />
+<path android:fillColor="#FFFFFF" android:pathData="M76,82 L76,70.5 L50.5,59.6 L48.6,54.2 L46.4,54.4 L47,61.6 L62,82 Z" />
+<path android:fillColor="#C3D0E6" android:pathData="M62,82 L47,61.6 L76,77 V82 Z" />
+<group android:name="tendina" android:translateY="47"><path android:fillColor="#F3ECE3" android:pathData="M34,-30H74V37H34Z" /><path android:strokeColor="#CDBFB0" android:strokeWidth="1.4" android:pathData="M34,37H74" /><path android:strokeColor="#CDBFB0" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M49,33.4H59" /></group>
+</group>
+</vector></aapt:attr>
+<target android:name="tendina"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="47" android:valueTo="0" android:valueType="floatType" android:startOffset="260" android:duration="560" android:interpolator="@android:interpolator/fast_out_slow_in" /></aapt:attr></target>
+<target android:name="sole"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="17" android:valueTo="0" android:valueType="floatType" android:startOffset="480" android:duration="520" android:interpolator="@android:interpolator/decelerate_cubic" /></aapt:attr></target>
+</animated-vector>

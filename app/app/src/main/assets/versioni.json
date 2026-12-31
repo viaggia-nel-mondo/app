@@ -1,0 +1,382 @@
+[
+  {
+    "v": "3.0.1",
+    "data": "31 dicembre 2026",
+    "titolo": "Dove sei lo sai solo tu",
+    "nuovo": [],
+    "corretto": [
+      "Nel viaggio in due, una giornata calcolata mentre eri per strada portava all'altro telefono anche il punto in cui ti trovavi. Ora l'altro riceve le tappe con i loro orari e i tragitti fra una e l'altra; il pezzo di strada da dove sei resta solo a te",
+      "Scegliendo la tua posizione come posto dove dormi, l'alloggio si chiamava \"La mia posizione\": ora si chiama \"Il mio alloggio\", e il nome lo puoi cambiare"
+    ]
+  },
+  {
+    "v": "3.0",
+    "data": "30 dicembre 2026",
+    "titolo": "Il viaggio in due",
+    "nuovo": [
+      "Invita chi viene con te: da quel momento il viaggio è lo stesso su tutti e due i telefoni. Date, alloggi, biglietti, giornate, luoghi e spese: quello che cambia uno lo vede anche l'altro",
+      "L'invito si manda con WhatsApp o con un'altra app e, se siete vicini, basta inquadrare un codice. Chi lo riceve entra da \"Ho ricevuto un invito\", in Impostazioni",
+      "Il viaggio condiviso passa da internet chiuso con una chiave che sta solo nell'invito: nemmeno noi lo possiamo leggere. Si smette quando volete, e il viaggio resta a tutti e due",
+      "In fondo a \"Privacy e dati\" c'è il collegamento all'informativa completa sul sito"
+    ],
+    "corretto": [
+      "Con i viaggi nel tuo account Google, due viaggi diversi con gli stessi compagni di spesa potevano diventare uno solo",
+      "Nei temi Minimal e Nero la scritta Biglietti, in basso, toccava il bordo",
+      "Con il telefono sdraiato gli avvisi dell'app coprivano i pulsanti: ora stanno in alto",
+      "Nel tema Nero, girando il telefono, l'ora e la batteria in alto non si vedevano più",
+      "A volte la foto di un luogo non arrivava e al suo posto restava un disegno: ora l'app la richiede da sola"
+    ]
+  },
+  {
+    "v": "2.9.3",
+    "data": "30 dicembre 2026",
+    "titolo": "Carta delle allergie più chiara",
+    "nuovo": [
+      "La pagina delle frasi e la carta delle allergie dicono che le traduzioni sono fatte con l'intelligenza artificiale. Sulla carta è scritto anche nella lingua di chi la legge",
+      "Fra la frutta a guscio ora sono scritti anche nocciole e pistacchi, in tutte le lingue"
+    ],
+    "corretto": [
+      "La frase sulle piccole quantità ora parla di grave reazione allergica: prima in alcune lingue sembrava solo un malessere",
+      "Alcuni nomi sono più precisi: in vietnamita mancava la segale, in greco le arachidi potevano sembrare pistacchi"
+    ]
+  },
+  {
+    "v": "2.9.2",
+    "data": "29 dicembre 2026",
+    "titolo": "Il programma di oggi non si perde più",
+    "nuovo": [],
+    "corretto": [
+      "Durante il viaggio, riaprendo l'app il giorno dopo, il programma già pronto per oggi sembrava vuoto e poteva cancellarsi, anche dalla copia online. Ora si ritrova com'era",
+      "Lo stesso succedeva passando da un viaggio all'altro o aprendo una copia su un telefono nuovo"
+    ]
+  },
+  {
+    "v": "2.9.1",
+    "data": "29 dicembre 2026",
+    "titolo": "Nome nuovo, mezzi di città e scelte più veloci",
+    "nuovo": [
+      "L'app ora si chiama Viaggia nel mondo. Sotto l'icona resta VNM, e i tuoi viaggi sono tutti al loro posto",
+      "Quando cambi una tappa vedi subito le alternative già note, e con i filtri per genere cerchi solo quello che vuoi",
+      "Trasporti: una scheda per ogni strada diversa, con le linee nei loro colori, la direzione da prendere e le partenze dopo",
+      "Stazioni: dove le mappe lo sanno, l'app dice da quale ingresso entrare e da quale uscita uscire, e avvisa se un cambio è troppo stretto",
+      "In Trasporti i campi Da e A sono più grandi e si riconoscono al volo",
+      "Prima di chiedere la posizione, una pagina spiega che cosa usa l'app e perché",
+      "Cancellando i dati puoi togliere anche i viaggi salvati nel tuo account Google",
+      "\"Scrivici\", in fondo alle Impostazioni, per un problema o un'idea"
+    ],
+    "corretto": [
+      "A Milano poteva proporre una corriera al posto dei bus e dei tram di zona. Se gli orari di un giorno non sono ancora usciti ora usa quelli di un giorno uguale, con scritto \"circa\"",
+      "Cercando una fermata viene prima quella vicina a te: \"Duomo\" da Milano non propone più Napoli",
+      "Sulla mappa di un tragitto alcune linee di bus e tram finivano fuori strada",
+      "I codici di prenotazione non compaiono più nelle notifiche né nel calendario",
+      "Ai servizi di mappe e orari arriva una posizione meno precisa, e i tragitti che cerchi non restano più scritti sul telefono",
+      "Un biglietto wallet rovinato poteva chiudere l'app",
+      "Se chiudevi l'app mentre cancellava i dati, potevano sparire anche i viaggi nell'account Google"
+    ]
+  },
+  {
+    "v": "2.9",
+    "data": "29 dicembre 2026",
+    "titolo": "Parchi divertimento, negozi curiosi e cambio dal vivo",
+    "nuovo": [
+      "Spese: ogni spesa ha il suo cestino. Se cancelli quella sbagliata, \"Annulla\" la rimette com'era",
+      "Cambio: scrivi quanto costa e vedi quanto fa nella tua moneta, con più di 140 monete. Il cambio si rinnova ogni ora e c'è sempre scritto di che ora è; senza internet vale l'ultimo letto. Lo trovi in Oggi e in Spese",
+      "Parchi divertimento: più di 500 in tutto il mondo sono già dentro l'app. Se li scegli tra i gusti, l'itinerario dedica una giornata intera a uno di quelli lì intorno, nei mesi in cui di solito è aperto",
+      "Negozi particolari: manga, fumetti, dischi, modellismo, ceramiche, coltelli, antiquariato. Se li scegli tra i gusti, l'itinerario ne mette uno al giorno, vicino alle altre tappe",
+      "Cercami… suggerisce anche attrazioni, parchi divertimento e negozi curiosi, e li trova se li chiedi a parole tue, come \"parco acquatico vicino all'hotel\" o \"negozio di vinili\"",
+      "Esplora mostra anche i negozi particolari e i parchi che si raggiungono in giornata"
+    ],
+    "corretto": [
+      "In Oggi si vedono insieme il volo di andata e quello di ritorno, in ordine di data: su un telefono nuovo poteva comparire solo il ritorno",
+      "Gardaland e altri parchi divertimento erano considerati giardini, e molti mancavano",
+      "Nelle grandi città, con tutti i generi accesi, Esplora poteva arrendersi dopo mezzo minuto: ora i luoghi compaiono man mano che arrivano",
+      "Se il telefono si spegneva di colpo durante una ricerca, poi l'app poteva chiudersi ogni volta che la rifaceva"
+    ]
+  },
+  {
+    "v": "2.8.1",
+    "data": "29 dicembre 2026",
+    "titolo": "Hotel trovati meglio",
+    "nuovo": [],
+    "corretto": [
+      "Gli hotel si trovano più spesso all'indirizzo preciso, anche se la città è scritta in inglese, e non vengono più scambiati con un altro dal nome simile lontano da quella via",
+      "Se il servizio degli indirizzi non risponde, l'app ne usa un altro: hotel e nomi cercati con \"Cercami…\" si trovano lo stesso",
+      "Il numero di conferma di Booking.com si legge anche dal testo di una mail condivisa"
+    ]
+  },
+  {
+    "v": "2.8",
+    "data": "28 dicembre 2026",
+    "titolo": "Cercami, il pilota e il giro per gli amici",
+    "nuovo": [
+      "Cercami…: scrivi o dici che cosa ti serve, come \"ramen qui vicino\", \"farmacia aperta adesso\" o \"un bagno vicino all'hotel\", e l'app ti mostra i posti sulla mappa, dal più vicino. Lo trovi in Oggi e in Esplora",
+      "Il lucchetto: blocca le tappe che piacciono a tutti e cambia le altre, una alla volta scegliendo tra le alternative oppure tutte insieme. Quelle bloccate restano al loro posto anche se rifai l'itinerario",
+      "Il pilota: quando non hai un viaggio in programma ti chiede dove vuoi andare e lo prepara con te, una domanda alla volta. Se hai gli screenshot di volo e hotel, legge da lì meta e date",
+      "Non sai dove andare? Con \"Sorprendimi\" la meta la propone lui",
+      "Chiudi il viaggio: al ritorno l'app ti propone di metterlo tra i conclusi. Resta salvato e lo riapri quando vuoi",
+      "Manda il giro agli amici: chi ha l'app lo apre e ne fa un suo viaggio, gli altri ricevono un messaggio con le mappe. Date, alloggi, voli, biglietti, codici, note e spese restano a te",
+      "\"Ti manca ancora\": prima di partire Oggi ricorda quello che non c'è, come il volo o le notti senza alloggio",
+      "L'itinerario si crea anche se non hai ancora l'hotel: le giornate partono dal centro della città",
+      "Nei temi Minimal e Nero ogni tappa ha la sua scheda numerata, ben staccata dalle altre",
+      "Circa 1.600 aeroporti in più, tra cui Amsterdam, Düsseldorf ed Eindhoven",
+      "Più di 26.000 luoghi famosi di tutto il mondo sono già dentro l'app: gli itinerari nelle grandi città arrivano prima, e comprendono anche i famosissimi appena fuori, come le Piramidi dal Cairo o Versailles da Parigi",
+      "Il biglietto di un evento entra da solo nella sua giornata, con luogo e ora",
+      "Con l'account Google si salvano anche il tema e le notifiche: sul telefono nuovo ritrovi l'app come la volevi",
+      "Sotto l'icona ora c'è scritto VNM, più corto e più veloce da cercare. Dentro resta Viaggio nel mondo"
+    ],
+    "corretto": [
+      "L'ultimo mezzo per tornare in hotel a volte partiva da dove eri l'ultima volta che avevi aperto l'app: ora la posizione si aggiorna mentre ti sposti",
+      "Dall'aeroporto si parte dalla sua stazione o dal terminal, così trovi più treni. I viaggi salvati si aggiornano da soli: se un giorno lo chiede, premi \"Calcola gli orari\". Le tappe non cambiano",
+      "In Gran Bretagna i treni hanno il nome della compagnia e non una sigla",
+      "Luoghi proposti più interessanti, con visite più realistiche: mezz'ora per un ponte o una piazza",
+      "Ricerca più affidabile: se un archivio delle mappe è occupato, l'app chiede a un altro",
+      "Paesi, borghi e isole come Taormina, Cortina o Santorini si trovano scrivendone il nome",
+      "Eliminando il primo viaggio, alla riapertura l'app si comportava come appena installata: ora si apre sul viaggio successivo",
+      "Se cambi il programma di oggi si ricalcola solo quello che deve ancora cominciare: la mattina già passata resta com'era",
+      "Quando togli una tappa puoi annullare, e l'app non te la ripropone in quel viaggio",
+      "Hotel letti meglio dagli screenshot, anche quando l'indirizzo non ha il numero civico",
+      "Se una ricerca si ferma perché manca internet, riparte da sola appena torna la rete",
+      "Con i caratteri grandi del telefono le scritte non restano più tagliate",
+      "Hong Kong, Macao e altri territori hanno la loro moneta",
+      "La fonte delle mappe si legge sempre, in basso a sinistra",
+      "Se usi l'app su più dispositivi, aggiornali tutti alla 2.8: quelli con una versione precedente smettono di sincronizzarsi finché non li aggiorni"
+    ]
+  },
+  {
+    "v": "2.7.1",
+    "data": "28 dicembre 2026",
+    "titolo": "Spese, frasi, emergenze e ristoranti",
+    "nuovo": [
+      "Azzera i giorni: togli tutte le tappe e fatti proporre un itinerario nuovo. Alloggi, voli, biglietti, desideri e impostazioni restano, e puoi tornare indietro finché non chiudi l'app",
+      "In alto in ogni giornata si legge subito la città dove dormi",
+      "Un impegno di tutto il giorno, come Disneyland, blocca la giornata: l'app non ci mette altro. Lo riconosce da sola, oppure lo segni tu su prenotazioni e biglietti",
+      "Ristoranti e bar: sono in Esplora e nel Programma, dove trovi quelli vicini all'ora di pranzo e di cena",
+      "Manda un locale o un luogo a chi viaggia con te: chi ha quest'app lo apre e lo salva nel suo viaggio",
+      "Spese: segna chi ha pagato, in euro o nella moneta del posto, e l'app dice chi deve quanto a chi",
+      "Frasi da mostrare in grande a camerieri e tassisti, in 15 lingue, con la carta delle tue allergie. Le traduzioni non sono ancora state controllate da madrelingua",
+      "Emergenze: numeri di soccorso di ogni paese, ambasciate e consolati italiani, hotel e assicurazione, anche senza internet"
+    ],
+    "corretto": [
+      "Il biglietto di un parco e la visita allo stesso parco non compaiono più due volte in Oggi",
+      "La frase per il tassista è nella lingua del posto anche fuori dal Giappone",
+      "Trasporti più completi: molte corse con un tratto a piedi venivano scartate per sbaglio, soprattutto a Tokyo",
+      "In Giappone, se la corsa non ha un nome, c'è almeno la compagnia: per esempio Treno Hankyu o Metro di Kyoto",
+      "Dove gli orari dei mezzi sono incompleti, l'app non propone più giri di ore per pochi chilometri: se a piedi fai prima, ti manda a piedi",
+      "Se hai una prenotazione al mattino presto, la giornata comincia prima per arrivare in tempo",
+      "A Capodanno e a Natale l'app evita i musei che di solito sono chiusi",
+      "Quando scrivi, la tastiera non copre più il pulsante Salva",
+      "Il giorno del volo di ritorno l'app non propone più tappe dopo la partenza. Con un volo interno, la giornata continua nella città dove atterri",
+      "Molte descrizioni dei luoghi che erano solo in inglese ora sono in italiano",
+      "Se usi l'app su più dispositivi, aggiornali tutti alla 2.7.1: quelli con una versione precedente smettono di sincronizzarsi finché non li aggiorni"
+    ]
+  },
+  {
+    "v": "2.6",
+    "data": "28 dicembre 2026",
+    "titolo": "L'itinerario di tutto il viaggio",
+    "nuovo": [
+      "Un pulsante prepara l'itinerario di tutto il viaggio, giorno per giorno: lo trovi in Programma, in Tutti i giorni e in Date e alloggi",
+      "Scegli quanti siete e che cosa vi piace: cambiano le proposte e la durata delle visite",
+      "Accanto a ogni luogo c'è una sua fotina, in Oggi, Programma, Tutti i giorni ed Esplora. Dopo la prima volta si vede anche senza internet",
+      "Nei soggiorni lunghi in Giappone e nel Nord Italia propone anche gite in giornata, che puoi disattivare",
+      "Se il nuovo itinerario non ti piace, rimetti i giorni com'erano"
+    ],
+    "corretto": [
+      "Lo stesso luogo non viene più proposto in due giorni diversi, nemmeno con un altro nome (per esempio un castello e il suo parco)",
+      "Se avanza tempo le visite durano di più",
+      "\"Proponi un altro programma\" ora propone davvero luoghi diversi",
+      "Se un luogo è già in un altro giorno, la sua scheda lo dice",
+      "Nelle proposte mancavano luoghi famosissimi non segnati sulle mappe, come il Tōdai-ji di Nara e il Fushimi Inari di Kyoto",
+      "Tolta \"Cos'è questo?\", la guida che rispondeva alle foto, con l'accesso a OpenRouter e Google Lens. Accessi e scelte salvati si cancellano da soli",
+      "La fotocamera serve solo a inquadrare il QR code dei biglietti"
+    ]
+  },
+  {
+    "v": "2.5.1",
+    "data": "28 dicembre 2026",
+    "titolo": "La guida a voce si attiva davvero",
+    "nuovo": [
+      "Guida a voce: tutte le AI si vedono subito, con il prezzo stimato. Tocchi quella che vuoi e solo allora si apre l'accesso, spiegato passo per passo",
+      "Se dopo l'accesso il browser non riporta nell'app, si può finire con un codice da copiare"
+    ],
+    "corretto": [
+      "Attivando la guida a voce compariva \"Connessione assente o troppo lenta\" anche con la rete accesa. Ora l'accesso si completa quando torni nell'app",
+      "Il costo delle AI a pagamento è indicato una per una: di solito circa 1 centesimo a foto"
+    ]
+  },
+  {
+    "v": "2.5",
+    "data": "28 dicembre 2026",
+    "titolo": "Tutte le prenotazioni in un posto solo",
+    "nuovo": [
+      "Prenotazioni: un'unica pagina per hotel, voli, treni, teatri, parchi e musei. Scegli gli screenshot tutti insieme, anche di cose diverse, oppure scrivi a mano; prima di salvare controlli tutto",
+      "L'app mette in ordine da sola: hotel per data con le notti prenotate e quelle che mancano, voli divisi in andata e ritorno, poi treni e ingressi",
+      "Il QR code si può aggiungere dopo allo stesso biglietto, senza doppioni. Se il codice sembra di un altro biglietto, l'app te lo chiede",
+      "Metti in Google Wallet: l'app prepara l'immagine del biglietto con il codice e apre Wallet, dove la aggiungi tu",
+      "Treni, teatri e ingressi compaiono anche nel loro giorno del programma, e i treni si trovano anche nelle mail",
+      "Cos'è questo?: scatti e una voce ti dice cosa stai guardando e a cosa è legato, senza aprire ChatGPT, Gemini o altre app. La prima volta attivi la guida con un pulsante",
+      "Trasporti: le corse sono divise per giorno e, se oggi non ce ne sono più, l'app lo dice invece di mostrarti quelle di domani senza avvisare",
+      "Trasporti: ci sono anche i pullman a lunga percorrenza, con i ritardi in diretta dove la compagnia li pubblica. L'elenco si aggiorna da solo",
+      "Un solo riquadro per l'account, con Google, Apple e Microsoft. La ricerca delle prenotazioni in Gmail usa lo stesso accesso",
+      "Prima di aprire la pagina di Google, l'app spiega con parole semplici che cosa ti verrà chiesto",
+      "Il logo e l'apertura dell'app seguono il tema: Glass, Minimal bianco e Nero"
+    ],
+    "corretto": [
+      "Le foto e gli screenshot dei biglietti non restano più nell'app: servono solo a leggere i dati. Anche quelli salvati prima vengono tolti; nella galleria non cambia niente",
+      "Un giorno scelto in passato non resta più impostato nella ricerca dei trasporti",
+      "Tolta l'importazione da Instagram e dai file preparati da Claude. I luoghi già salvati restano",
+      "Cercando una città, compare prima lei e poi le fermate con lo stesso nome",
+      "Un hotel si cerca nella città del suo indirizzo: prima poteva finire su uno dal nome simile in un'altra città"
+    ]
+  },
+  {
+    "v": "2.4",
+    "data": "28 dicembre 2026",
+    "titolo": "Notifiche come vuoi tu",
+    "nuovo": [
+      "Nelle Impostazioni c'è la voce Notifiche, con un interruttore per ogni tipo di avviso",
+      "Scegli tu con quanti minuti di anticipo essere avvisato prima di muoverti: 5, 10, 15 o 30",
+      "L'avviso del check-in si accende una volta sola per tutti i voli, anche quelli che aggiungi dopo",
+      "Vedi qual è il prossimo avviso in arrivo e puoi mandarti una notifica di prova"
+    ],
+    "corretto": [
+      "Se Android blocca le notifiche, le Impostazioni te lo dicono e ti portano a riaccenderle"
+    ]
+  },  {
+    "v": "2.3",
+    "data": "27 dicembre 2026",
+    "titolo": "Medaglie e regioni viste",
+    "nuovo": [
+      "Medaglie: i posti che hai visto e quanto hai visto di ogni paese, con la mappa delle regioni colorata. Si aprono da Oggi, in alto",
+      "Un posto si segna dalla sua scheda, oppure da solo quando apri l'app e sei lì; un messaggio te lo dice e puoi annullare",
+      "Per i viaggi già fatti aggiungi una città o tocca le regioni sulla mappa",
+      "Posti visti e medaglie restano se elimini un viaggio, entrano nelle copie e, se accedi con Google, ti seguono sugli altri dispositivi",
+      "Icona nuova: il finestrino dell'aereo. Da Android 12, aprendo l'app si alza la tendina e sorge il sole"
+    ],
+    "corretto": [
+      "Già visto tra i desideri ora conta anche per le medaglie",
+      "Nella scheda dei luoghi i nomi con lettere come ō si leggono bene"
+    ]
+  }, {
+    "v": "2.2",
+    "data": "27 dicembre 2026",
+    "titolo": "I tuoi viaggi su ogni dispositivo",
+    "nuovo": [
+      "Accedi con Google e ritrovi viaggi, alloggi e biglietti uguali su telefono e tablet, anche se li modifichi da tutti e due",
+      "Cos'è questo? ti racconta a voce cosa hai fotografato, con l'AI che colleghi: gratuita, ChatGPT, Gemini, Claude o centinaia di altre",
+      "In alternativa la foto va a Google Lens, senza iscriversi, o all'app di AI che hai già",
+      "La prima volta che chiedi qualcosa su una foto l'app ti fa scegliere chi risponde; poi si cambia nelle Impostazioni"
+    ],
+    "corretto": [
+      "Le copie salvate sono cifrate e si aprono solo con questa app; quelle vecchie si aprono ancora",
+      "Toccare Scatta prima che la fotocamera fosse pronta chiudeva l'app",
+      "Con i caratteri grandi il pulsante Elimina dei viaggi non esce più dallo schermo"
+    ]
+ }, {
+    "v": "2.1.4",
+    "data": "27 dicembre 2026",
+    "titolo": "Check-in e volo a portata di mano",
+    "nuovo": [
+      "Aprendo un volo vedi quanto manca alla partenza e al check-in, con il pulsante per il sito della compagnia",
+      "Un avviso, se lo chiedi, quando apre il check-in; dopo aggiungi la carta d'imbarco e mostri il codice da lì",
+      "Dalla pagina del volo: mezzi per arrivare in aeroporto in tempo, coincidenze, strada dall'aeroporto all'alloggio e volo nel calendario",
+      "Nelle impostazioni l'elenco dei viaggi: li aggiungi, apri, rinomini ed elimini da lì",
+      "Loghi delle compagnie senza riquadro, leggibili sui biglietti chiari e scuri",
+      "Tre pulsanti per collegare la posta di Google, Microsoft e Apple, ognuno con i suoi passaggi"
+    ],
+    "corretto": [
+      "Lo stesso volo in due foto resta uno solo e l'app te lo dice; se due voli salvati si sovrappongono ti chiede quale togliere",
+      "La foto del biglietto non occupa più la pagina del volo: serve solo a leggere i dati e si riapre da Foto originale",
+      "All'estero con una eSIM l'app non si crede più senza internet quando la rete c'è; se manca davvero, spiega cosa controllare",
+      "Tolte dalle impostazioni la voce Avanzate e la pagina web delle versioni",
+      "La luminosità massima si accende solo quando c'è un codice da far leggere"
+    ]
+ },
+ {
+    "v": "2.1.3",
+    "data": "27 dicembre 2026",
+    "titolo": "Voli in diretta e guida passo passo",
+    "nuovo": [
+      "Biglietti ha la mappa delle rotte e una scheda per viaggio: tratte, scali con il tempo di attesa e giorni che mancano",
+      "I loghi delle compagnie aeree accanto al numero del volo; dove manca un logo libero resta la sigla",
+      "Segui in diretta: posizione, quota, velocità e arrivo stimato dal transponder dell'aereo, per i tuoi voli o per un numero qualsiasi",
+      "Una guida passo passo che ingrandisce ogni pulsante e spiega cosa fa: si apre da Oggi o da Impostazioni, alla voce Come funziona"
+    ],
+    "corretto": [
+      "Gli screenshot delle app di voli con più tratte nella stessa schermata scambiavano aeroporti, orari e giorni",
+      "Se il giorno di una tratta non si vede nella foto, l'app lo ricava dalla coincidenza e chiede di controllarlo",
+      "Per aggiungere un biglietto basta il + in alto, al posto di quattro pulsanti sempre in vista",
+      "Con i caratteri grandi i nomi dei pulsanti in basso non si tagliano più"
+    ]
+  }, {
+    "v": "2.1.2",
+    "data": "27 dicembre 2026",
+    "titolo": "Più semplice: ogni pulsante fa una cosa sola",
+    "nuovo": [
+      "Biglietti ha il suo pulsante in basso, con i voli raggruppati per viaggio",
+      "Giornata ora si chiama Programma: in alto ci sono i giorni del viaggio in fila, un tocco e cambi giorno",
+      "Una pagina breve, Come funziona, spiega cosa fa ogni pulsante: si apre da Oggi o da Impostazioni",
+      "Guida ora si chiama Cos'è questo? e sta in Esplora: fotografi un monumento o un menu e chiedi cos'è"
+    ],
+    "corretto": [
+      "Date e alloggi si scrivono in un posto solo, invece che in tre pagine diverse",
+      "Oggi mostra solo ciò che serve adesso: avvisi e biglietti lontani non occupano più spazio",
+      "In Programma orari, ritmo e comandi delle tappe restano chiusi finché non servono"
+    ]
+  }, {
+    "v": "2.1.1",
+    "data": "27 dicembre 2026",
+    "titolo": "Voli letti bene dagli screenshot",
+    "nuovo": [
+      "Con gli scali scegli le foto di tutte le tratte insieme: l'app le mette in fila, in qualunque ordine, e capisce da sola andata e ritorno",
+      "Una pagina sola per controllare i biglietti letti: di ognuno vedi la foto da cui viene e cosa è da verificare",
+      "Un solo screenshot può contenere più voli, anche se è molto lungo",
+      "Rileggi la foto: un biglietto salvato male si corregge senza ricaricarlo"
+    ],
+    "corretto": [
+      "Con uno scalo l'arrivo era quello della prima tratta e la direzione poteva risultare rovesciata",
+      "L'orologio in cima allo screenshot e il modello dell'aereo finivano come ora e numero del volo",
+      "Aeroporti scritti solo con il nome, come Milano Linate, non riconosciuti",
+      "Le foto che non sono biglietti non si mescolano più ai voli"
+    ]
+  }, {
+    "v": "2.1",
+    "data": "27 dicembre 2026",
+    "titolo": "Viaggio nel mondo",
+    "nuovo": [
+      "L'app ora si chiama Viaggio nel mondo"
+    ],
+    "corretto": []
+  },
+  {
+    "v": "2.0",
+    "data": "27 dicembre 2026",
+    "titolo": "Tutto il mondo, biglietti e temi Minimal e Nero",
+    "nuovo": [
+      "L'app funziona in tutto il mondo: ricerca, mappe, luoghi, meteo e mezzi, con l'ora giusta di ogni posto",
+      "Più viaggi separati, ognuno con date, alloggi, prenotazioni e biglietti suoi",
+      "Biglietti in stile wallet: voli, treni e ingressi da codice inquadrato, foto, screenshot, PDF o file wallet",
+      "I voli di andata e ritorno mettono da soli arrivo e partenza nelle giornate",
+      "Pulsante per aggiungere un biglietto a Google Wallet",
+      "Liste di Google Maps importate dal file che scarichi da Google, e luoghi singoli con Condividi",
+      "Impostazioni ridisegnate, con posta collegata e copia che si aggiorna da sola",
+      "Temi Minimal e Nero ispirati a Nothing OS, con caratteri a punti e mappa abbinata, oltre al Glass",
+      "Nome nuovo, Viaggio, e icona nuova"
+    ],
+    "corretto": [
+      "Ripristinando una copia i viaggi si aggiungono: prima sostituivano quello sul telefono",
+      "I tragitti e i rientri mostrano sempre l'ora del posto e non quella del telefono",
+      "Il giorno dell'arrivo, se manca l'alloggio, propone tappe in città e non intorno all'aeroporto",
+      "Preparando il viaggio da casa, la giornata mostra il meteo della città che visiterai"
+    ]
+  },
+  {"v":"1.8","data":"26 dicembre 2026","titolo":"Oggi, avvisi e prenotazioni in anticipo","nuovo":["Nuova schermata Oggi, la prima che si apre: prossima tappa, quando partire e con quale mezzo, prenotazione con le sue note e ultimo rientro della sera.","Avvisi \"è ora di muoversi\": 10 minuti prima di ogni partenza calcolata, anche ad app chiusa e senza internet. Si accendono da Oggi.","Le prenotazioni senza tragitto calcolato si annunciano un'ora prima, i voli di ritorno tre ore prima dell'ora in aeroporto.","Da prenotare prima: gli ingressi che si esauriscono vicino a dove dormi, con il giorno in cui apre la vendita, l'ora giapponese e quella del telefono, il sito e un promemoria.","\"Ho prenotato\" mette l'ingresso nel viaggio: giorno, ora e codice compaiono poi in Oggi.","Rientro e alloggi si aprono da Oggi. I pulsanti in basso restano cinque.","Il tasto indietro riporta a Oggi invece di chiudere l'app.","La copia del viaggio comprende i promemoria delle prenotazioni."],"corretto":["Nella giornata, metro, tram e traghetti hanno la loro icona invece di quella del treno."]},
+ {"v":"1.7","data":"26 dicembre 2026","titolo":"Mappa grande, Italia e prenotazioni dalla posta","nuovo":["In Esplora la mappa occupa quasi tutto lo schermo. L'elenco dei luoghi e i filtri stanno in una riga in basso: la tocchi o la trascini per aprirli e ridurli.","L'app funziona anche in Italia: luoghi, percorsi con metro, tram e treni, ultimo rientro, meteo, taxi e indirizzi con via e numero. Per passare da un paese all'altro tocchi il mirino o il nome del luogo in alto.","Italia e Giappone hanno alloggi, desideri e giornate separati: le prove in Italia non toccano il viaggio.","Colleghi la tua casella (Gmail, iCloud, Yahoo, Libero, Virgilio, Tiscali, Aruba, GMX o altre) e l'app trova da sola hotel, voli, ristoranti e biglietti. Claude non serve più.","La posta si apre in sola lettura: nessuna mail viene inviata, spostata, cancellata o segnata come letta. La password si salva solo se vuoi, cifrata.","Puoi condividere con l'app anche il testo di una singola mail o un file .eml.","Se un volo o una prenotazione cambia orario, ripetendo la ricerca l'app propone di sostituire la vecchia voce.","Gli indirizzi giapponesi in caratteri latini con codice postale si trovano al numero civico.","Le mail che l'app non capisce vengono elencate, così puoi aggiungerle a mano."],"corretto":["Due soggiorni separati nello stesso hotel non si sovrascrivono più.","Aprire l'elenco non sposta più la mappa che stai guardando."]},
+ {"v":"1.6","data":"26 dicembre 2026","titolo":"I tuoi dati: copia, privacy e cancellazione","nuovo":["In Impostazioni, zona \"Cancella i dati del viaggio\": mostra cosa verrà tolto e chiede conferma prima di cancellare.","Puoi scegliere se cancellare anche le mappe scaricate.","Dopo la cancellazione l'app riparte dalla configurazione iniziale. Restano la chiave Claude, il contatto, la modalità Sole e le scelte sulla privacy.","Copia del viaggio in un file, anche su Google Drive, e ripristino su questo o su un altro telefono.","Pagina \"Privacy e dati\": cosa resta sul telefono, cosa riceve ogni servizio esterno e per quanto tempo.","Due scelte nuove: ricordare o no l'ultima posizione, mandare o no la posizione a Claude con le foto.","Pagina \"Versioni e novità\", leggibile anche senza internet, con il link alla pagina completa."],"corretto":[]},
+ {"v":"1.5","data":"26 dicembre 2026","titolo":"Prenotazioni dalla posta e desideri","nuovo":["Importa alloggi, voli e biglietti dalla posta tramite Claude, oppure da un file.","Importa i luoghi salvati su Instagram: screenshot, singoli post condivisi o dati scaricati.","Desideri: i luoghi da vedere vengono distribuiti nei giorni in cui dormi più vicino.","Il viaggio giorno per giorno, con le prenotazioni a orario fisso e i mezzi calcolati per arrivare in tempo.","Giorni di arrivo e di partenza calcolati da e per l'aeroporto."],"corretto":["L'app non si chiude più quando riceve un'immagine che non può leggere.","File più piccolo: da 55 a 36 MB la versione completa."]},
+ {"v":"1.4","data":"26 dicembre 2026","titolo":"Uso senza internet e modalità Sole","nuovo":["Salva luoghi, indirizzi in giapponese e ultimi rientri per usarli senza rete.","Mappe scaricabili per zona.","Con il segnale debole mostra dopo 4 secondi gli orari salvati e intanto continua a cercare.","Modalità Sole: sfondi pieni, testi marcati e luminosità al massimo.","Versione per telefono da 29 MB."],"corretto":[]},
+ {"v":"1.3","data":"26 dicembre 2026","titolo":"Tutti gli schermi e configurazione del viaggio","nuovo":["Configurazione iniziale con date, alloggi e notti ancora scoperte.","Adattamento a tablet e schermo orizzontale, con elenco e mappa affiancati."],"corretto":["I pulsanti di Android in basso non coprono più le scritte.","Ora e batteria leggibili anche con il tema scuro del telefono."]},
+ {"v":"1.2","data":"26 dicembre 2026","titolo":"Alloggi e rientro la sera","nuovo":["Scheda Rientro: ultimo mezzo utile, oppure in hotel entro l'ora che scegli.","Alloggi con date: ogni giornata parte e finisce nell'hotel giusto.","Prima corsa del mattino quando le ultime sono finite.","Taxi: stima di prezzo e durata, collegamenti a Uber, GO e DiDi, cartello in giapponese per l'autista.","Sveglia all'ora in cui devi muoverti."],"corretto":[]},
+ {"v":"1.1","data":"26 dicembre 2026","titolo":"Stile glass","nuovo":["Nuova grafica con pannelli in vetro traslucido e mappa a tutto schermo."],"corretto":[]},
+ {"v":"1.0","data":"26 dicembre 2026","titolo":"Prima versione","nuovo":["Esplora: templi, musei, parchi e servizi intorno a te su mappe gratuite.","Giornata: programma con orari di apertura, pranzo e spostamenti.","Trasporti: treni, metro e Shinkansen, con soste nelle tratte intermedie.","Guida: inquadri un luogo e Claude ti spiega cosa stai guardando."],"corretto":[]}
+]

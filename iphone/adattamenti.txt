@@ -1,0 +1,401 @@
+# Le poche frasi dell'app Android che su iPhone devono essere diverse.
+# "@@ file" dice dove (x2 = il testo compare due volte; ios o pc = solo lì), "-- " il testo com'è, "++ " come diventa. Una riga vuota chiude.
+# "!! nome" toglie una funzione o una classe intera, "!- pacchetto" gli import che non servono più.
+
+# ---------------------------------------------------------------- logica
+
+@@ core/Whole.kt
+-- @Synchronized fun learn(p: LatLon, name: String?): Boolean {
+++ fun learn(p: LatLon, name: String?): Boolean = synchronized(this) {
+
+@@ core/World.kt
+-- @Synchronized fun learn(p: LatLon, code: String?, zone: String?): Boolean {
+++ fun learn(p: LatLon, code: String?, zone: String?): Boolean = synchronized(this) {
+
+@@ net/Http.kt
+-- @Synchronized fun use() {
+++ fun use() = synchronized(this) {
+
+@@ ui/FlightCards.kt
+-- @Synchronized fun all(ctx: Context): Map<String, Logo> = list ?:
+++ fun all(ctx: Context): Map<String, Logo> = list ?:
+
+# ---------------------------------------------------------------- apertura: la fa Radice.kt
+
+@@ AppActivity.kt
+!! AppActivity
+!- android.os.Bundle androidx.activity.ComponentActivity androidx.activity.SystemBarStyle androidx.activity.compose.setContent androidx.activity.enableEdgeToEdge androidx.activity.viewModels androidx.core.content.IntentCompat androidx.lifecycle.lifecycleScope
+-- private fun App(vm: AppViewModel, erase:
+++ internal fun App(vm: AppViewModel, erase:
+
+# ---------------------------------------------------------------- mappa: la fa Mappa.kt
+
+@@ ui/MapPanel.kt
+!! MapPanel
+!! Drawn
+!! ll
+!! pt
+!! paint
+!! labelImage
+!! planeImage
+!- android.graphics androidx.compose.ui.viewinterop org.maplibre it.viaggio.giappone.net.TileClient
+
+# Il vetro sopra la mappa di Apple: a sfocare ci pensa la mappa (Vetro.kt e MappaApple.kt).
+@@ ui/ExploreScreen.kt ios
+-- val haze = rememberHazeState()
+++ val haze = remember { Lastre() }
+
+-- MapPanel(Modifier.fillMaxSize().hazeSource(haze), (hunt?.at ?: vm.here).pos, pins, fitKey =
+++ MapPanel(Modifier.fillMaxSize(), (hunt?.at ?: vm.here).pos, pins, glass = haze, fitKey =
+
+# Con il telefono sdraiato la mappa arriva al bordo dello schermo, senza una striscia vuota a destra.
+@@ AppActivity.kt ios
+-- Box(Modifier.windowInsetsPadding(sides).padding(start = if (wide) 96.dp else 0.dp)) {
+++ Box(Modifier.windowInsetsPadding(if (tab == EXPLORE) sides.only(WindowInsetsSides.Left) else sides).padding(start = if (wide) 96.dp else 0.dp)) {
+
+# ---------------------------------------------------------------- biglietti
+
+@@ ui/TicketScreens.kt
+!! CodeCamera
+!! code
+!- android.util.Size androidx.camera androidx.compose.ui.viewinterop java.util.concurrent.Executors
+-- Button({ ctx.wallet(t) }, Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)) { Text("Aggiungi a Google Wallet") }
+++ ponte.PulsanteWallet(Modifier.align(Alignment.CenterHorizontally)) { ctx.wallet(t) }
+
+-- Si apre Google Wallet con il biglietto originale: confermi tu.
+++ Si apre Wallet con il biglietto originale: confermi tu.
+
+-- /** Il file originale del biglietto. A Google arriva solo ciò che si apre da qui. */
+++ /** Il file originale del biglietto. A Wallet arriva solo ciò che si apre da qui. */
+
+--     val uri = FileProvider.getUriForFile(this, "$packageName.files", f)
+--     val i = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.apple.pkpass").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData = ClipData.newRawUri(null, uri) }
+--     try { startActivity(Intent(i).setPackage(WALLET)) } catch (_: ActivityNotFoundException) {
+--         val here = packageManager.getLaunchIntentForPackage(WALLET) != null
+--         Toast.makeText(this, if (here) "Questa versione di Google Wallet non accetta il file da un'altra app. In Wallet tocca + e scegli la foto." else "Google Wallet non è installato su questo telefono.", Toast.LENGTH_LONG).show()
+--         if (here) startActivity(packageManager.getLaunchIntentForPackage(WALLET))
+--     }
+++     val ok = try { wallet(f.readBytes()) } catch (_: java.io.IOException) { false }
+++     if (!ok) Toast.makeText(this, "Wallet non accetta questo biglietto. Il codice resta qui: al controllo mostra questa pagina.", Toast.LENGTH_LONG).show()
+++
+++
+++
+++
+++
+
+@@ ui/AddScreen.kt
+!! WalletPicture
+!! keepPicture
+!- android.content.ContentValues android.graphics android.provider.MediaStore android.text
+-- Text("📧 Hai solo la mail? Aprila, seleziona il testo, tocca Condividi e scegli Viaggia nel mondo.", style = MaterialTheme.typography.bodySmall)
+++ ponte.Incolla(vm)
+
+-- Nella galleria restano.
+++ In Foto restano.
+
+@@ ui/TicketScreens.kt
+-- Le foto nella galleria restano.
+++ Quelle in Foto restano.
+
+# ---------------------------------------------------------------- importa
+
+@@ ui/ImportScreen.kt
+-- crea l'esportazione e apri qui il file .zip che arriva per mail.
+++ crea l'esportazione e scarica il file .zip che arriva per mail. Poi aprilo da qui.
+
+-- Un luogo solo? In Google Maps tocca Condividi, poi Viaggia nel mondo.
+++ Un luogo solo? In Google Maps tocca Condividi, poi Copia link, e incollalo qui sotto.
+
+-- I luoghi salvati su Google Maps e quello che condividi dalle altre app.
+++ I luoghi salvati su Google Maps e quello che copi dalle altre app.
+
+-- Step("📧 Una mail di conferma") {
+++ Step("📋 Una mail di conferma o un luogo") {
+
+-- Small("1. Apri la mail.\n2. Seleziona tutto il testo e tocca Condividi. Se c'è un PDF allegato, condividi quello.\n3. Scegli Viaggia nel mondo: l'app lo legge e ti fa controllare.")
+++ ponte.Incolla(vm); Small("Se la mail ha un PDF allegato aprilo, tocca Condividi e poi Viaggia nel mondo, oppure salvalo in File e aggiungilo da Prenotazioni.")
+
+-- Seleziona tutto il testo e tocca Condividi. Se c'è un PDF allegato, condividi quello.\n3. Scegli Viaggia nel mondo: l'app lo legge e ti fa controllare.
+++ Seleziona tutto il testo e tocca Copia.\n3. Torna qui e tocca Incolla: l'app lo legge e ti fa controllare.
+
+@@ ui/JourneyScreen.kt
+-- nella scheda di un luogo in Esplora, oppure Condividi da Google Maps.
+++ nella scheda di un luogo in Esplora, oppure copia il link da Google Maps e incollalo in Impostazioni, alla voce \"Liste di Google Maps\".
+
+@@ AppViewModel.kt
+-- + " okhttp/${okhttp3.OkHttp.VERSION}"
+++ + " iOS"
+
+-- kotlin.concurrent.thread { b.close() }
+++ b.close()
+
+-- Se è un luogo, condividilo da Google Maps.
+++ Se è un luogo, copia il suo link in Google Maps e incollalo qui.
+
+-- oppure condividi un luogo per volta.
+++ oppure copia il link di un luogo per volta.
+
+-- tocca il luogo e condividilo da lì.
+++ tocca il luogo, poi Condividi e Copia link.
+
+-- Google chiede di accedere di nuovo: tocca Aggiorna ora.
+++ iCloud non risponde a quest'app: tocca Aggiorna ora.
+
+-- Google non ha dato l'accesso. Riprova.
+++ iCloud non ha risposto. Riprova.
+
+-- Riprova: Google ha chiuso l'accesso.
+++ Riprova: iCloud ha chiuso l'accesso.
+
+-- si dà nelle impostazioni del telefono, alla voce App.
+++ si dà in Impostazioni, Privacy e sicurezza, Localizzazione.
+
+# ---------------------------------------------------------------- rientro e taxi
+
+@@ ui/ReturnScreen.kt
+-- listOf("GO" to "com.dena.automotive.taxibell", "DiDi" to "com.didiglobal.passenger")
+++ listOf("GO" to "1254341709", "DiDi" to "1362398401")
+
+-- listOf("Freenow" to "taxi.android.client")
+++ listOf("Freenow" to "357852748")
+
+-- listOf("Grab" to "com.grabtaxi.passenger")
+++ listOf("Grab" to "647268330")
+
+-- listOf("Bolt" to "ee.mtakso.client")
+++ listOf("Bolt" to "675033630")
+
+--     try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uberLink(from, to))).setPackage("com.ubercab").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+--     catch (_: ActivityNotFoundException) {
+--         Toast.makeText(this, "App Uber non installata: apro la pagina per scaricarla", Toast.LENGTH_LONG).show()
+--         open("https://play.google.com/store/apps/details?id=com.ubercab")
+--     }
+++     // Questo indirizzo apre l'app se c'è, altrimenti il sito di Uber con la stessa destinazione.
+++     open(uberLink(from, to).replace("uber://?", "https://m.uber.com/ul/?"))
+++
+++
+++
+
+--     val i = packageManager.getLaunchIntentForPackage(pkg)
+--     if (i != null) { startActivity(i); Toast.makeText(this, "Destinazione copiata: incollala nella ricerca", Toast.LENGTH_LONG).show() }
+--     else { Toast.makeText(this, "App non installata: apro la pagina per scaricarla", Toast.LENGTH_LONG).show(); open("https://play.google.com/store/apps/details?id=$pkg") }
+++     Toast.makeText(this, "Destinazione copiata: apri l'app da qui e incollala nella ricerca", Toast.LENGTH_LONG).show()
+++     open("https://apps.apple.com/app/id$pkg")
+++
+
+# La sveglia dell'orologio su iPhone non si può mettere da un'altra app: all'ora giusta suona un avviso di quest'app.
+-- Text("⏰ Sveglia")
+++ Text("⏰ Avvisami")
+
+-- Nessuna app orologio trovata
+++ Accendi prima le notifiche, in Impostazioni
+
+@@ ui/TodayScreen.kt
+-- Text("⏰ Sveglia")
+++ Text("⏰ Avvisami")
+
+-- Per l'ultimo mezzo usa \"Sveglia\".
+++ Per l'ultimo mezzo usa \"Avvisami\".
+
+-- nelle impostazioni di Android: tocca
+++ nelle impostazioni dell'iPhone: tocca
+
+# ---------------------------------------------------------------- pezzi comuni
+
+# Qui la pagina di Cercami nasce un attimo dopo: si riprova finché la casella c'è, così la tastiera si apre da sola.
+@@ ui/SeekScreen.kt
+-- LaunchedEffect(Unit) { try { focus.requestFocus() } catch (_: IllegalStateException) {} }
+++ LaunchedEffect(Unit) { for (i in 1..20) { if (try { focus.requestFocus() } catch (_: IllegalStateException) { false }) break; kotlinx.coroutines.delay(60) } }
+
+# La tastiera dei numeri su iPhone non ha un tasto per chiudersi: nelle pagine e nelle finestre in cui si scrive basta un tocco fuori dalle caselle.
+@@ ui/ImportScreen.kt
+-- Column(Modifier.widthIn(max = 720.dp).fillMaxHeight().safeDrawingPadding()) {
+++ Column(ponte.fuoriChiude(Modifier.widthIn(max = 720.dp).fillMaxHeight().safeDrawingPadding())) {
+
+@@ ui/Common.kt
+-- if (scroll) Box(Modifier.verticalScroll(rememberScrollState())) { text() } else text()
+++ if (scroll) Box(ponte.fuoriChiude(Modifier.verticalScroll(rememberScrollState()))) { text() } else text()
+
+-- dismissButton, title = title, containerColor = containerColor
+++ dismissButton, title = { Box(ponte.fuoriChiude(Modifier.fillMaxWidth())) { title() } }, containerColor = containerColor
+
+-- , Android ${android.os.Build.VERSION.RELEASE}, ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
+++ , ${sistema}"
+
+@@ ui/FlightPage.kt
+-- if (android.os.Build.VERSION.SDK_INT < 33) Toast
+++ Toast
+
+@@ ui/Releases.kt
+--                 item {
+--                     Row(Modifier.fillMaxWidth().toggleable(maps, !vm.erasing, Role.Checkbox) { maps = it }
+++                 if (saved.isNotEmpty()) item {
+++                     Row(Modifier.fillMaxWidth().toggleable(maps, !vm.erasing, Role.Checkbox) { maps = it }
+
+-- Cancella anche i viaggi nel mio account Google
+++ Cancella anche i viaggi in iCloud
+
+-- Senza questa spunta restano nell'account: rientrando li ritrovi.
+++ Senza questa spunta restano in iCloud: riattivandolo li ritrovi.
+
+-- Restano anche le sveglie messe nell'orologio del telefono e i file che hai scaricato
+++ Restano anche i file che hai scaricato
+
+@@ ui/TripSetup.kt
+-- cifrati, nel tuo account Google.
+++ cifrati, in iCloud.
+
+@@ ui/FirstPage.kt
+-- Se accedi con Google, una copia cifrata va nel tuo account e la ritrovi su un altro telefono.
+++ Se attivi iCloud, una copia cifrata va nel tuo spazio e la ritrovi sugli altri tuoi iPhone e iPad.
+
+# ---------------------------------------------------------------- senza internet: le mappe di Apple non si salvano
+
+@@ ui/OfflineScreen.kt
+-- 1. Programma, luoghi e rientri
+++ Programma, luoghi e rientri
+
+-- item {
+--                         Text("2. Mappe", Modifier
+++ if (maps.saved.isNotEmpty()) item {
+++                         Text("2. Mappe", Modifier
+
+--                     items(areas.filter { a -> maps.running?.first != a.name }, key
+++                     items(areas.filter { false }, key
+
+-- Senza internet non funzionano: nuovi percorsi in Trasporti, ricalcolo del programma, ricerca di luoghi nuovi, risposte alle foto, ritardi e meteo aggiornato.
+++ Senza internet non funzionano: nuovi percorsi in Trasporti, ricalcolo del programma, ricerca di luoghi nuovi, ritardi e meteo aggiornato. Le mappe mostrano solo le zone guardate da poco: di quelle che ti servono puoi salvarne una nell'app Mappe o in Google Maps.
+
+-- Text("Impostazioni di rete")
+++ Text("Impostazioni")
+
+# ---------------------------------------------------------------- impostazioni
+
+@@ ui/SettingsScreen.kt
+-- Text("Uscendo cambia anche il logo dell'app. Se sparisce dalla schermata Home lo ritrovi nell'elenco delle app: trascinalo di nuovo lì.", Modifier.padding(horizontal = 14.dp, vertical = 6.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+++ Spacer(Modifier.height(8.dp))
+
+-- Scegli un file, anche su Google Drive: lasciando l'app si aggiorna da solo con viaggi e biglietti.
+++ Scegli dove tenerla, anche su iCloud Drive: lasciando l'app si aggiorna da sola con viaggi e biglietti.
+
+-- Manca l'app File di Android
+++ Non riesco ad aprire l'app File
+
+-- Mappe, luoghi e ultimi rientri salvati sul telefono
+++ Luoghi e ultimi rientri salvati sul telefono
+
+-- Spento nelle impostazioni di Android: riaccendilo da \"Suono e vibrazione\".
+++ Spento nelle impostazioni dell'iPhone.
+
+-- "Android blocca le notifiche", "Tocca per riaccenderle: finché sono bloccate non arriva nessun avviso."
+++ "Le notifiche sono spente", "Tocca per riaccenderle: finché sono spente non arriva nessun avviso."
+
+-- Android può ritardarli di qualche minuto.
+++ Il telefono può ritardarli di qualche minuto.
+
+-- "Suono e vibrazione", "Si scelgono nelle impostazioni di Android, tipo per tipo"
+++ "Suono e schermo bloccato", "Si scelgono nelle impostazioni dell'iPhone"
+
+-- OpenMapTiles, OpenFreeMap, Transitous
+++ Transitous
+
+-- Text("Fonti: © OpenStreetMap
+++ Text("Le mappe sono di Apple. Fonti: © OpenStreetMap
+
+-- Anche i marchi di Google, Microsoft e Apple sono dei loro proprietari e indicano solo con quale account si entra.
+++ Anche i marchi di Google e Apple sono dei loro proprietari.
+
+-- L'app non è collegata a Google, Microsoft, Apple, Nothing o alle compagnie dei biglietti.
+++ L'app non è collegata a Google, Apple, Nothing o alle compagnie dei biglietti.
+
+# ---------------------------------------------------------------- privacy: deve dire il vero anche qui
+
+@@ ui/Privacy.kt x2
+-- Manca l'app File di Android
+++ Non riesco ad aprire l'app File
+
+@@ ui/Privacy.kt
+-- Il viaggio resta sul telefono e, se accedi, nel tuo account Google."
+++ Il viaggio resta sul telefono e, se lo attivi, nel tuo iCloud."
+
+-- Android non li mette nel suo backup online; passando a un telefono nuovo, però, può copiarli da uno all'altro.
+++ Se il tuo iPhone fa il backup, su iCloud o su un computer, dentro ci sono anche loro: così li ritrovi su un telefono nuovo.
+
+-- Entrano nelle copie e, se accedi, nel tuo account Google, cifrati.
+++ Entrano nelle copie e, se lo attivi, in iCloud, cifrati.
+
+-- Dati, codici e i file per Google Wallet.
+++ Dati, codici e i file per Wallet.
+
+-- Gli originali nella galleria restano, e così l'immagine che chiedi per Google Wallet.
+++ Gli originali in Foto restano.
+
+-- entrano nelle copie e, se accedi, nel tuo account Google, cifrati.
+++ entrano nelle copie e, se lo attivi, in iCloud, cifrati.
+
+-- "Restano solo su questo telefono: non entrano nelle copie né nel tuo account. Si tolgono toccandoli di nuovo."
+++ "Restano su questo telefono e nel suo backup: non entrano nelle copie né nei viaggi in iCloud. Si tolgono toccandoli di nuovo."
+
+-- Line("Il paese della SIM e l'account Google", "Il primo serve a capire da dove parti, il secondo a ritrovare i viaggi. L'app se li segna qui e non li manda a nessuno.")
+++ Line("Il paese scelto nel telefono", "Serve a capire da dove parti. L'app non lo manda a nessuno.")
+
+-- I luoghi e le mappe salvati restano finché non li togli.
+++ I luoghi salvati restano finché non li togli.
+
+-- Line("Il microfono di \"Cercami\"", "Solo quando lo tocchi: la voce la trascrive il servizio del telefono, di solito quello di Google. L'app riceve il testo e non registra nulla.")
+++
+
+-- Line("OpenFreeMap (mappe)", "Le parti di mappa che guardi o scarichi.")
+++ Line("Apple (mappe)", "Le parti di mappa che guardi.")
+
+-- Line("Calendario e sveglia del telefono", "Il volo, oppure l'ora di partire e il nome dell'hotel, solo quando lo chiedi. I codici di prenotazione no.")
+++ Line("Calendario del telefono", "Il volo, solo quando lo chiedi e dopo che hai confermato. I codici di prenotazione no.")
+
+-- Line("Google Drive, se accedi", vm.cloudUser.let { if (it == null) "Non hai fatto l'accesso: non riceve nulla." else "Viaggi
+++ Line("iCloud, se lo attivi", vm.cloudUser.let { if (it == null) "Non è attivo: non riceve nulla." else "Viaggi
+
+-- in uno spazio che vede solo quest'app. Gli altri file del tuo Drive restano invisibili all'app.
+++ in uno spazio tuo che apre solo quest'app: chi la fa non lo può leggere. I file del tuo iCloud Drive restano invisibili all'app.
+
+-- serve a toglierlo anche dagli altri telefoni.
+++ serve a toglierlo anche dagli altri dispositivi.
+
+-- Line("Google Wallet", "Un biglietto solo quando tocchi \"Aggiungi a Google Wallet\": da lì in poi valgono le regole di Google.")
+++ Line("Wallet", "Un biglietto solo quando tocchi \"Aggiungi a Wallet\": da lì in poi valgono le regole di Apple.")
+
+-- Se ne condividi uno, l'app chiede a Google dove porta.
+++ Se ne incolli uno, l'app chiede a Google dove porta.
+
+-- il file va dove scegli tu, per esempio Google Drive.
+++ il file va dove scegli tu, per esempio iCloud Drive.
+
+-- "Google Maps, Uber e le altre app di taxi"
+++ "Google Maps e Uber"
+
+-- Partenza e destinazione, solo quando tocchi i loro pulsanti.
+++ Partenza e destinazione, solo quando tocchi i loro pulsanti. Per le altre app di taxi la destinazione resta negli appunti: la incolli tu.
+
+-- Le mappe non ci sono.
+++
+
+-- anche per i viaggi nel tuo account Google
+++ anche per i viaggi in iCloud
+
+-- Il permesso dato a Google si toglie dal tuo account Google, fra le app collegate.
+++
+
+# ---------------------------------------------------------------- come l'app si presenta ai servizi
+
+@@ ui/RemoteImage.kt
+-- + " okhttp/${okhttp3.OkHttp.VERSION}"
+++ + " iOS"
+
+# Apple non vuole che un'app nomini i telefoni degli altri (regola 2.3.10).
+@@ ui/TogetherScreen.kt
+-- su tutti e due i telefoni, Android o iPhone.
+++ su tutti e due i telefoni, di qualunque marca siano.
+
+# Nelle foto per l'App Store l'orologio dell'app è fermo alle 9:41, quello dell'altro telefono no: si sposta anche l'ora che arriva da lui. Nelle versioni vere lo spostamento è sempre zero.
+@@ ui/TogetherScreen.kt x2 ios
+-- ${Sync.time(s.heard)}
+++ ${Sync.time(s.heard + spostato)}

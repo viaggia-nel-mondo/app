@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>it</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>it</string>
+	</array>
+	<!-- Sotto l'icona c'è il nome corto, come su Android. -->
+	<key>CFBundleDisplayName</key>
+	<string>VNM</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<!-- L'app usa solo la cifratura che c'è già dentro iPhone: Apple così non chiede documenti a ogni versione. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- Senza questa riga la parte che disegna le pagine si rifiuta di partire. -->
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>Sfondo</string>
+		<key>UIImageName</key>
+		<string>Avvio</string>
+	</dict>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<!-- Perché l'app chiede ogni permesso: iPhone lo mostra nella domanda. -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Serve a mostrarti i luoghi e i mezzi vicino a te. La posizione si usa solo mentre l'app è aperta.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Serve a leggere il codice di un biglietto, o quello dell'invito a un viaggio, inquadrandolo. Le immagini non vengono salvate.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Serve ad aggiungere un volo al calendario quando lo chiedi tu.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Serve a salvare un'immagine tra le tue foto quando lo chiedi tu.</string>
+	<!-- Programmi che l'app può aprire: iPhone vuole l'elenco. -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>mailto</string>
+		<string>tel</string>
+		<string>uber</string>
+		<string>app-settings</string>
+	</array>
+	<!-- File che si possono aprire con l'app. iPhone gliene dà una copia, l'originale resta dov'è. -->
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Copia di Viaggia nel mondo</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>it.viaggianelmondo.viaggio</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Biglietti e prenotazioni</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.adobe.pdf</string>
+				<string>com.apple.pkpass</string>
+				<string>public.image</string>
+				<string>public.email-message</string>
+				<string>public.comma-separated-values-text</string>
+				<string>public.json</string>
+				<string>public.zip-archive</string>
+				<string>public.plain-text</string>
+			</array>
+		</dict>
+	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>it.viaggianelmondo.viaggio</string>
+			<key>UTTypeDescription</key>
+			<string>Copia di Viaggia nel mondo</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>viaggio</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

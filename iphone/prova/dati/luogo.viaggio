@@ -1,0 +1,14 @@
+{
+ "tipo": "viaggio-luogo",
+ "formato": 1,
+ "nota": "Guarda che posto!",
+ "luogo": {
+  "id": "",
+  "name": "Little Venice",
+  "local": "",
+  "cat": "ATTRAZIONE",
+  "lat": 51.5215,
+  "lon": -0.1837,
+  "desc": "Canali e barche colorate"
+ }
+}

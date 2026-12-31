@@ -1,0 +1,16 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"><aapt:attr name="android:drawable"><vector android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+<path android:fillColor="#F2F2F0" android:pathData="M54,20 A26,26 0 0 1 80,46 V62 A26,26 0 0 1 28,62 V46 A26,26 0 0 1 54,20 Z" />
+<path android:fillColor="#000000" android:pathData="M54,24 A22,22 0 0 1 76,46 V62 A22,22 0 0 1 32,62 V46 A22,22 0 0 1 54,24 Z" />
+<group><clip-path android:pathData="M54,27 A19,19 0 0 1 73,46 V62 A19,19 0 0 1 35,62 V46 A19,19 0 0 1 54,27 Z" />
+<path android:fillColor="#1B1B1D" android:pathData="M34,26H74V82H34Z" />
+<path android:fillColor="#6A6A6E" android:pathData="M40,43 a1,1 0 1 1 2,0 a1,1 0 1 1 -2,0 Z M46.5,43 a1,1 0 1 1 2,0 a1,1 0 1 1 -2,0 Z M53,43 a1,1 0 1 1 2,0 a1,1 0 1 1 -2,0 Z M59.5,43 a1,1 0 1 1 2,0 a1,1 0 1 1 -2,0 Z M66,43 a1,1 0 1 1 2,0 a1,1 0 1 1 -2,0 Z M66,49.5 a1,1 0 1 1 2,0 a1,1 0 1 1 -2,0 Z M66,56 a1,1 0 1 1 2,0 a1,1 0 1 1 -2,0 Z M59.5,49.5 a1,1 0 1 1 2,0 a1,1 0 1 1 -2,0 Z" />
+<group android:name="sole" android:translateY="17"><path android:fillColor="#FF4D52" android:pathData="M50,51.5 A9.5,9.5 0 1 1 50,70.5 A9.5,9.5 0 1 1 50,51.5 Z" /></group>
+<path android:fillColor="#F2F2F0" android:pathData="M54,64 A62,62 0 0 1 116,126 H-8 A62,62 0 0 1 54,64 Z" />
+<path android:fillColor="#8A8A86" android:pathData="M76,82 L76,70.5 L50.5,59.6 L48.6,54.2 L46.4,54.4 L47,61.6 L62,82 Z" />
+<path android:fillColor="#4A4A4D" android:pathData="M62,82 L47,61.6 L76,77 V82 Z" />
+<group android:name="tendina" android:translateY="47"><path android:fillColor="#3A3A3D" android:pathData="M34,-30H74V37H34Z" /><path android:strokeColor="#8A8A86" android:strokeWidth="1.4" android:pathData="M34,37H74" /><path android:strokeColor="#8A8A86" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M49,33.4H59" /></group>
+</group>
+</vector></aapt:attr>
+<target android:name="tendina"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="47" android:valueTo="0" android:valueType="floatType" android:startOffset="260" android:duration="560" android:interpolator="@android:interpolator/fast_out_slow_in" /></aapt:attr></target>
+<target android:name="sole"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:valueFrom="17" android:valueTo="0" android:valueType="floatType" android:startOffset="480" android:duration="520" android:interpolator="@android:interpolator/decelerate_cubic" /></aapt:attr></target>
+</animated-vector>

@@ -1,0 +1,10 @@
+<resources>
+    <!-- Aprendo l'app si alza la tendina del finestrino: la parete della cabina è lo sfondo. Quale stile usare lo dice Skin.kt. -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowSplashScreenBackground">#F3EADF</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_window</item>
+        <item name="android:windowSplashScreenAnimationDuration">1000</item>
+    </style>
+    <style name="AppTheme.Minimal"><item name="android:windowSplashScreenBackground">#FFFFFF</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_window_minimal</item></style>
+    <style name="AppTheme.Nero"><item name="android:windowSplashScreenBackground">#000000</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_window_nero</item></style>
+</resources>

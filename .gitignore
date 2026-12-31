@@ -1,0 +1,19 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+.DS_Store
+xcuserdata/
+DerivedData/
+prove-iphone/
+prove-iphone.zip
+
+# Firme e chiavi: mai qui.
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.key
+*.p8
+*.p12
+*.mobileprovision

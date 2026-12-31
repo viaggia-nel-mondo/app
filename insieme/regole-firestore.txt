@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Un viaggio seguito da due telefoni. Lo apre solo chi ne conosce il nome: 32 cifre a caso, ricavate dalla chiave che sta nell'invito.
+    // Dentro ci sono solo dati gia' cifrati dal telefono. Nessuno puo' farsi dare l'elenco dei viaggi.
+    function nome(s) { return s.matches('^[0-9a-f]{32}$'); }
+    function pezzo(s) { return s.matches('^[0-9a-f]{32}-[0-9]{1,2}$'); }
+    function pacco() {
+      return request.resource.data.keys().hasOnly(['d']) && request.resource.data.d is bytes && request.resource.data.d.size() <= 900000;
+    }
+    match /viaggi/{stanza} {
+      allow get, delete: if nome(stanza);
+      allow create, update: if nome(stanza) && pacco();
+      match /file/{parte} {
+        allow get, delete: if nome(stanza) && pezzo(parte);
+        allow create, update: if nome(stanza) && pezzo(parte) && pacco();
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Calendario e orologio di Android, coi colori del tema scelto. -->
+    <style name="PickGlass" parent="android:Theme.Material.Light.Dialog.Alert"><item name="android:colorAccent">#26467A</item><item name="android:windowMinWidthMinor">0dp</item><item name="android:windowMinWidthMajor">0dp</item></style>
+    <style name="PickMinimal" parent="android:Theme.Material.Light.Dialog.Alert"><item name="android:colorAccent">#111111</item><item name="android:windowMinWidthMinor">0dp</item><item name="android:windowMinWidthMajor">0dp</item></style>
+    <style name="PickBlack" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#F2F2F0</item><item name="android:windowMinWidthMinor">0dp</item><item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:colorBackground">#1B1B1D</item>
+        <item name="android:colorBackgroundFloating">#1B1B1D</item>
+    </style>
+</resources>

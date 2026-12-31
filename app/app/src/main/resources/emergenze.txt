@@ -1,0 +1,438 @@
+# Numeri di soccorso e sedi italiane all'estero. Controllati il giorno scritto qui sotto.
+D|2026-12-28
+N|AD|110|116|118|
+N|AE|999|998|997|
+N|AF|119|102|119|
+N|AG||||911
+N|AI||||911
+N|AL|129|127|128|
+N|AM|102|103|101|
+N|AO|113|112|115|
+N|AR||||911
+N|AS||||911
+N|AT||||112
+N|AU||||000
+N|AW||||911
+N|AX||||112
+N|AZ||||112
+N|BA|122|124|123|
+N|BB|211|511|311|
+N|BD||||999
+N|BE||||112
+N|BF|17||18|
+N|BG||||112
+N|BH||||999
+N|BI|117|112||
+N|BJ|117|112|118|
+N|BM||||911
+N|BN|993|991|995|
+N|BO|110|118|119|
+N|BQ||||911
+N|BR|190|192|193|
+N|BS||||919
+N|BT|113|112|110|
+N|BW|999|997|998|
+N|BY|102|103|101|
+N|BZ||||911
+N|CA||||911
+N|CC||||000
+N|CF|117|1220|118|
+N|CG|117||118|
+N|CH|117|144|118|
+N|CI|110||180|
+N|CK||||999
+N|CL|133|131|132|
+N|CM|117|||
+N|CN|110|120|119|
+N|CO||||123
+N|CR||||911
+N|CU|106|104|105|
+N|CV|132|130|131|
+N|CW|911||911|
+N|CX||||000
+N|CY||||112
+N|CZ||||112
+N|DE||||112
+N|DJ|17||18|
+N|DK||||112
+N|DM||||999
+N|DO||||911
+N|DZ|17|14|14|
+N|EC||||911
+N|EE||||112
+N|EG|122|123|180|
+N|ER|113|114|116|
+N|ES||||112
+N|ET||||911
+N|FI||||112
+N|FJ||||911
+N|FK||||999
+N|FM||||911
+N|FO||||112
+N|FR|17|15|18|112
+N|GA|1730|1300|18|
+N|GB||||999
+N|GD||||911
+N|GE||||112
+N|GF|17|15|18|
+N|GG||||999
+N|GH|191|193|192|
+N|GI||||112
+N|GL||||112
+N|GM|117|116|118|
+N|GP|17|15|18|
+N|GR||||112
+N|GT|110||123|
+N|GU||||911
+N|GW|117||118|
+N|GY|911|913|912|
+N|HK||||999
+N|HR||||112
+N|HU||||112
+N|ID|110|119|113|112
+N|IE||||112
+N|IL|100|101|102|
+N|IM||||999
+N|IN||||112
+N|IQ|104|122|115|
+N|IR|110|115|125|
+N|IS||||112
+N|IT||||112
+N|JE||||999
+N|JM|119|110|110|
+N|JO||||911
+N|JP|110|119|119|
+N|KE||||999
+N|KG|102|103|101|
+N|KH|117|119|118|
+N|KI|192|194|193|
+N|KM|17||18|
+N|KN||||911
+N|KR|112|119|119|
+N|KW||||112
+N|KY||||911
+N|KZ|102|103|101|112
+N|LA|191|195|190|
+N|LB|112|140|175|
+N|LC||||911
+N|LI|117|144|118|
+N|LK|119|110|110|
+N|LR||||911
+N|LT||||112
+N|LU||||112
+N|LV||||112
+N|MA|19|15|15|
+N|MC|17|18|18|112
+N|MD||||112
+N|ME|122|124|123|112
+N|MF|17|15|18|
+N|MG|117||118|
+N|MH||||911
+N|MK|192|194|193|112
+N|ML|17|15|18|
+N|MM|199|||
+N|MN|102|103|101|
+N|MO||||999
+N|MP||||911
+N|MQ|17|15|18|112
+N|MS||||911
+N|MT||||112
+N|MU|999|114|115|
+N|MV|119|102|118|
+N|MW|997|998|999|
+N|MX||||911
+N|MY||||999
+N|MZ|119|117|198|
+N|NA|10111|||
+N|NC|17|15|18|
+N|NE|17|15|18|
+N|NI|118|128|115|
+N|NL||||112
+N|NO|112|113|110|
+N|NP|100|102|101|
+N|NR|110|111|112|
+N|NZ||||111
+N|OM||||9999
+N|PA||||911
+N|PE|105||116|
+N|PF|17|15|18|
+N|PG||111|110|
+N|PH||||911
+N|PK|15|1122|16|
+N|PL||||112
+N|PM|17|15|18|
+N|PR||||911
+N|PS|100|101|102|
+N|PT||||112
+N|PW||||911
+N|PY||||911
+N|QA||||999
+N|RE|17|15|18|112
+N|RO||||112
+N|RS||||112
+N|RU|102|103|101|112
+N|RW|112||112|
+N|SA|999|997||911
+N|SB||||999
+N|SC||||999
+N|SD||||999
+N|SE||||112
+N|SG|999|995|995|
+N|SH||||999
+N|SI|113|112|112|
+N|SJ|112|113|110|
+N|SK||||112
+N|SL|019|999|999|
+N|SM|113|118|115|
+N|SN|17||18|
+N|SO|888|999|555|
+N|SR||||115
+N|SS||||999
+N|ST||||112
+N|SV|911||913|
+N|SY|112|110|113|
+N|SZ|999|||
+N|TC||||911
+N|TD|17||18|
+N|TG|117||118|
+N|TH|191|1669|199|
+N|TJ|102|103|101|112
+N|TL||||112
+N|TM|02|03|01|
+N|TN|197|190|198|
+N|TO||||911
+N|TR||||112
+N|TT|999||990|
+N|TV||||911
+N|TW|110|119|119|
+N|TZ|112|115|114|
+N|UA|102|103|101|112
+N|UG||||999
+N|US||||911
+N|UY||||911
+N|UZ|102|103|101|
+N|VA||||112
+N|VC||||999
+N|VE||||911
+N|VG||||999
+N|VI||||911
+N|VN|113|115|114|
+N|VU||112||
+N|WS||||999
+N|XK|192|194|193|112
+N|YE|194|191|191|
+N|YT||||112
+N|ZA|10111|10177|10177|112
+N|ZM||||999
+N|ZW||||999
+S|AE|Ambasciata ad Abu Dhabi|Etihad Towers, Tower 3, Floor 28th & 19th, P.O. Box 46752, Abu Dhabi (EAU)|+971 2 4435622|+971 50 8180780|ambabudhabi.esteri.it
+S|AF|Ambasciata per l'Afghanistan (uffici a Doha, Qatar)|Alfardan Office Tower, P.O. Box 4188, Doha, Qatar|+974 4469 2711|+974 5015 3374|ambkabul.esteri.it
+S|AL|Ambasciata a Tirana|Rruga Papa Gjon Pali II, n.2, 1010 Tiranë|+355 4 2275900|+355 4 2275900|ambtirana.esteri.it
+S|AM|Ambasciata a Jerevan|5 Italia Street, 0010 Yerevan|+374 12 542335|+374 91 415244|ambjerevan.esteri.it
+S|AO|Ambasciata a Luanda|Rua Américo Boavida, 51 C.P. 6220, Luanda|+244 947 798 184|+244 942 438 848|ambluanda.esteri.it
+S|AR|Ambasciata a Buenos Aires|Billinghurst 2577 (1425), Ciudad Autónoma de Buenos Aires, Argentina|+54 11 4011 2100|+54 911 5113 4530|ambbuenosaires.esteri.it
+S|AT|Ambasciata a Vienna|Rennweg 27, 1030 Wien|+43 1 7125121|+43 676 708 4884|ambvienna.esteri.it
+S|AU|Ambasciata a Canberra|12, Grey Street, Deakin, A.C.T. 2600, Canberra|+61 2 6185 8111|+61 418 266 349|ambcanberra.esteri.it
+S|AZ|Ambasciata a Baku|Khagani Street 77a, Landmark I, AZ1010, BAKU|+994 12 4975133|+994 50 2106054|ambbaku.esteri.it
+S|BA|Ambasciata a Sarajevo|Čekaluša 39, Sarajevo 71000, Bosnia ed Erzegovina|+387 33 565 450|+387 61 130246|ambsarajevo.esteri.it
+S|BD|Ambasciata a Dacca|Bay’s Edgewater, NE (N) 12 North Avenue, 3^ Floor, Gulshan 2, Dhaka 1212|+880 2 58812781|+880 1730374000|ambdhaka.esteri.it
+S|BE|Ambasciata a Bruxelles|Rue Joseph II, n. 24, 1000, Bruxelles|+32 2 6433850|+32 477 27 86 80|ambbruxelles.esteri.it
+S|BF|Ambasciata a Ouagadougou|01 BP: 675 Ouagadougou 01, Ouaga 2000, Secteur 52, Porte 50, Rue 15.610, Arrondissement n. 12|+226 25 37 65 90|+226 65 67 43 43|ambouagadougou.esteri.it
+S|BG|Ambasciata a Sofia|ul. Shipka, 2 1000, Sofia, Bulgaria|+359 2 9217300|+359 888466577|ambsofia.esteri.it
+S|BH|Ambasciata a Manama|Villa 1554, Road 5647, Block 356 Manama||+973 39539079|ambmanama.esteri.it
+S|BO|Ambasciata a La Paz|Avenida Sánchez Bustamante n.977-Ed.Torre Pacifico (esq. 16 de Calacoto), La Paz|+591 2 2125430|+591 71554805|amblapaz.esteri.it
+S|BR|Ambasciata a Brasilia|S.E.S. Av. das Nações Quadra 807, Lote 30, 70420-900 Brasilia, DF|+55 61 3442 9900|+55 61 98119 3426|ambbrasilia.esteri.it
+S|BY|Ambasciata a Minsk|Ulitza Rakovskaya, 16b, 220004 Minsk (Belarus)|+375 17 202 17 23|+375 29 650 89 94|ambminsk.esteri.it
+S|CA|Ambasciata a Ottawa|275 Slater Street, 21° piano, Ottawa, Ontario, Canada K1P 5H9|+1 613 232 2401|+1 613 796 2283|ambottawa.esteri.it
+S|CD|Ambasciata a Kinshasa|8, Avenue de la Mongala, Gombe, Kinshasa, Repubblica Democratica del Congo|+243 815 553 651|+243 900 800 111|ambkinshasa.esteri.it
+S|CG|Ambasciata a Brazzaville|2, Avenue Auxence Ickonga (ex Bd. Lyautey), BP 2484 Brazzaville (Repubblica del Congo)|+242 04 444 0060|+242 05 551 2635|ambbrazzaville.esteri.it
+S|CH|Ambasciata a Berna|Elfenstrasse 14, 3006 Berna|+41 31 350 07 77|+41 79 670 79 31|ambberna.esteri.it
+S|CI|Ambasciata ad Abidjan|16, rue de la Canebière, 01 BP 1905, Abidjan|+225 27 22 44 61 70|+225 07 07 07 73 43|ambabidjan.esteri.it
+S|CL|Ambasciata a Santiago|Clemente Fabres 1050, Providencia, Santiago|+56 2 24708400|+56 9 7809 8998|ambsantiago.esteri.it
+S|CM|Ambasciata a Yaoundé|Quartiere Golf, Avenue Rosa Park, Yaoundé|+237 699 02 49 65|+237 677 70 96 31|ambyaounde.esteri.it
+S|CN|Ambasciata a Pechino|San Li Tun Dong Er Jie, Nr. 2, 100600 Pechino, Repubblica Popolare Cinese|+86 10 8532 7600|+86 139 0103 2957|ambpechino.esteri.it
+S|CO|Ambasciata a Bogotà|Calle 93B # 9-92, Bogotà|+57 601 651 4806|+57 322 945 9192|ambbogota.esteri.it
+S|CR|Ambasciata a San José|5ª Entrada del Barrio Los Yoses, San Pedro de Montes de Oca, San Jose de Costa Rica|+506 2224 6574|+506 8828 6286|ambsanjose.esteri.it
+S|CU|Ambasciata all'Avana|5 Avenida n. 402, esq. Calle 4, Miramar, Playa, La Habana, 402 Calle 4, La Habana, Cuba|+53 7 2045615|+53 5280 5417|amblavana.esteri.it
+S|CY|Ambasciata a Nicosia|25th March Street, n.11, 2408 Engomi (Nicosia), P.O. Box 27695|+357 22357635|+357 99 611 910|ambnicosia.esteri.it
+S|CZ|Ambasciata a Praga|Nerudova 214/20, 118 00 Praha 1, Malá Strana|+420 233 080 111|+420 603 517 770|ambpraga.esteri.it
+S|DE|Ambasciata a Berlino|Hiroshimastr. 1, D-10785 Berlino|+49 30 25440 0|+49 170 300 29 12|ambberlino.esteri.it
+S|DK|Ambasciata a Copenaghen|Gammel Vartov Vej 7, 2900 Hellerup|+45 39626877|+45 21 80 40 69|ambcopenaghen.esteri.it
+S|DO|Ambasciata a Santo Domingo|Avenida Núñez de Cáceres 11, Torre Equinox, Bellavista, Santo Domingo, Distrito Nacional|+1 809 682 0830|+1 829 342 4942|ambsantodomingo.esteri.it
+S|DZ|Ambasciata ad Algeri|18, Rue Ouidir Amellal (ex Finalteri), El Biar 16030, Algeri|+213 23 051434|+213 661 556410|ambalgeri.esteri.it
+S|EC|Ambasciata a Quito|La Isla N26-25 y Humberto Albornoz, 170521, QUITO (Ecuador)|+593 2 3211322|+593 999 780 861|ambquito.esteri.it
+S|EE|Ambasciata a Tallinn|Vene, 2, 15075 Tallinn|+372 6276160|+372 5165723|ambtallinn.esteri.it
+S|EG|Ambasciata al Cairo|15, Abdel Rahman Fahmy Str., Garden City, Il Cairo, Egitto|+20 2 2794 3194|+20 100 669 0079|ambilcairo.esteri.it
+S|ER|Ambasciata ad Asmara|171-1-171 n.11, PO Box 220, Asmara Eritrea|+291 1 120160|+291 7499923|ambasmara.esteri.it
+S|ES|Ambasciata a Madrid|Calle Lagasca 98, Madrid|+34 91 423 33 00||ambmadrid.esteri.it
+S|ET|Ambasciata ad Addis Abeba|Villa Italia Kebenà P.O. Box 1105 Addis Abeba|+251 11 1235684|+251 91 124 7513|ambaddisabeba.esteri.it
+S|FI|Ambasciata a Helsinki|Itäinen Puistotie 4, 00140 Helsinki|+358 9 6811280|+358 400 418 185|ambhelsinki.esteri.it
+S|FR|Ambasciata a Parigi|51, Rue de Varenne, 75007 Parigi|+33 1 49 54 03 00||ambparigi.esteri.it
+S|GA|Ambasciata a Libreville|Avenue Paul Moukambi, n. 967, Haut de Gué Gué, B.P. 23731 LIBREVILLE|+241 11 74 28 92|+241 66 70 75 75|amblibreville.esteri.it
+S|GB|Ambasciata a Londra|4-5 Buckingham Gate, Londra SW1E 6JP|+44 20 7312 2200||amblondra.esteri.it
+S|GE|Ambasciata a Tbilisi|Chitadze, 3/A, 0108 Tbilisi, Georgia|+995 32 2996418|+995 595 500206|ambtbilisi.esteri.it
+S|GH|Ambasciata ad Accra|Jawaharlal Nehru Road, P.O.Box CT 885, Cantonments ACCRA|+233 59 692 0549|+233 244317079|ambaccra.esteri.it
+S|GN|Ambasciata a Conakry|Residence Kakimbo, Koloma, secteur Campement, Commune de Ratoma|+224 610000101|+224 621 17 60 74|ambconakry.esteri.it
+S|GR|Ambasciata ad Atene||+30 210 36 17 260|+30 693 745 3142|ambatene.esteri.it
+S|GT|Ambasciata a Città del Guatemala|12 Calle 6-49, Zona 14, Ciudad de Guatemala|+502 2213 3000|+502 5205 9079|ambguatemala.esteri.it
+S|HR|Ambasciata a Zagabria|Radnička Cesta, 50, 10000 Zagabria|+385 1 4846386|+385 98 41 76 60|ambzagabria.esteri.it
+S|HU|Ambasciata a Budapest|Stefánia út 95., 1143 Budapest (Ungheria)|+36 1 4606200|+36 30 952 3053|ambbudapest.esteri.it
+S|ID|Ambasciata a Giacarta|Jl. Diponegoro No. 45, Menteng, Jakarta 10310 (uffici spostati per ora in Jl. Cokroaminoto no. 117, Menteng: controlla sul sito)|+62 21 31937445|+62 815 1811 344|ambjakarta.esteri.it
+S|IE|Ambasciata a Dublino|63/65 Northumberland Road, Dublin 4, D04 VA89|+353 1 6601744|+353 87 2386802|ambdublino.esteri.it
+S|IL|Ambasciata a Tel Aviv|Trade Tower, 25 Hamered Street, 6812508 Tel Aviv, Israele.|+972 3 5301901|+972 54 8803940|ambtelaviv.esteri.it
+S|IN|Ambasciata a Nuova Delhi|50 E Chandragupta Marg, Chanakyapuri, New Delhi, 110 021|+91 11 26114355|+91 9810158737|ambnewdelhi.esteri.it
+S|IQ|Ambasciata a Baghdad|Dijlah Diplomatic Compound, International Zone, Baghdad|+964 786 699 3030|+964 786 699 3034|ambbaghdad.esteri.it
+S|IR|Ambasciata a Teheran|68/79 Ave. Neuphle le Château, P.O. BOX 11365-7863|+98 21 66726955|+98 912 103 50 62|ambteheran.esteri.it
+S|JO|Ambasciata ad Amman|5, Hafeth Ibrahim Str., P.O.Box 9800, 11191 Amman, Jordan|+962 6 4636413|+962 77 541 5000|ambamman.esteri.it
+S|JP|Ambasciata a Tokyo|2-5-4 Mita, Minato-ku, Tokyo 108-0073|+81 3 3453 5291|+81 90 3908 1006|ambtokyo.esteri.it
+S|KE|Ambasciata a Nairobi|UN Crescent, Gigiri, Nairobi, P.O. Box 63389, 00619 MUTHAIGA, NAIROBI|+254 20 513 7500|+254 722 514 327|ambnairobi.esteri.it
+S|KR|Ambasciata a Seoul|3rd Floor, Ilshin Building, 98 Hannam-daero, Yongsan-gu, Seoul 04418, 서울특별시 용산구 한남대로 98 일신빌딩 3층|+82 2 750 0200|+82 10 2242 0491|ambseoul.esteri.it
+S|KW|Ambasciata a Kuwait City|Jabriya, Block 9, Street 1, Villa 84, P.O. Box: 4453 Safat, 13045 Kuwait|+965 25356010|+965 99019353|ambalkuwait.esteri.it
+S|KZ|Ambasciata ad Astana|Via Kosmonavtov 62, Astana Z05E9E1, Kazakistan|+7 7172 243390|+7 777 310 7061|ambastana.esteri.it
+S|LB|Ambasciata a Beirut|Rue du Palais Presidentiel P.O.Box 40 057 Baabda|+961 5 954955|+961 3 489966|ambbeirut.esteri.it
+S|LK|Ambasciata a Colombo|55, Jawatta Road, Colombo 5, Sri Lanka|+94 11 2588388|+94 777488688|ambcolombo.esteri.it
+S|LT|Ambasciata a Vilnius|Zveju gatve n. 14a, 09310 Vilnius|+370 5 2120620|+370 682 62006|ambvilnius.esteri.it
+S|LU|Ambasciata a Lussemburgo|5, rue Marie-Adélaïde L-2128 Lussemburgo|+352 44 36 44 1|+352 621 131 566|amblussemburgo.esteri.it
+S|LV|Ambasciata a Riga|Teatra Iela 9. Riga, LV-1050 Lettonia|+371 67216069|+371 29273027|ambriga.esteri.it
+S|LY|Ambasciata a Tripoli|Shara Uahran, 1, Tripoli Libia, P.O. Box 912|+218 21 3334131|+218 91 5766666|ambtripoli.esteri.it
+S|MA|Ambasciata a Rabat|2, Zankat Idriss Al Ahzar|+212 537 219 730|+212 661 221 324|ambrabat.esteri.it
+S|MC|Ambasciata a Monaco|17, Avenue de l’Annonciade, 98000 Monte Carlo|+377 93 50 22 71|+33 6 07 93 58 10|ambprincipatomonaco.esteri.it
+S|MD|Ambasciata a Chisinau|Str. Vlaicu Pârcalab, 63, MD-2012, Chisinau, Rep. di Moldova|+373 22 266720|+373 68 303333|ambchisinau.esteri.it
+S|ME|Ambasciata a Podgorica|Bulevar Džordža Vašingtona, 26, 81000 Podgorica|+382 20 234661|+382 69 337777|ambpodgorica.esteri.it
+S|MK|Ambasciata a Skopje|Villa Skaperda, Ulica Osma Udarna Brigada 22|+389 2 3236500|+389 70 358553|ambskopje.esteri.it
+S|ML|Ambasciata a Bamako|Maison d’Europe, Immeuble UATT Quartier du Fleuve, Bamako||+223 90 58 27 97|ambbamako.esteri.it
+S|MM|Ambasciata a Yangon|3, Inya Myaing Road, Golden Valley, Bahan Township, 11201, Yangon (Unione del Myanmar)|+95 9 880925675|+95 9 5419505|ambyangon.esteri.it
+S|MN|Ambasciata a Ulan Bator|Jamiyan Gun’s street, 9, 1st khoroo, Sukhbaatar district, Ulaanbaatar, 14240, Mongolia|+976 7555 1724|+976 94191120|ambulaanbaatar.esteri.it
+S|MR|Ambasciata a Nouakchott|Tevragh Zeina, Rue Mohamed Lemine Ould Ahmed, 703, Nouakchott|+222 45258858|+222 46 41 44 11|ambnouakchott.esteri.it
+S|MT|Ambasciata alla Valletta|5, Vilhena Street, Floriana|+356 22489800|+356 99421506|amblavalletta.esteri.it
+S|MX|Ambasciata a Città del Messico|Paseo de las Palmas 1994, Lomas de Chapultepec, 11000 Miguel Hidalgo, CDMX|+52 55 5596 3655|+52 55 5437 2596|ambcittadelmessico.esteri.it
+S|MY|Ambasciata a Kuala Lumpur|7, Jalan Penggawa (off Jalan Ampang Hilir/Jalan U Thant), 55000 Kuala Lumpur|+60 3 42565122|+60 12 3821200|ambkualalumpur.esteri.it
+S|MZ|Ambasciata a Maputo|Avenida Kenneth Kaunda 387, Maputo|+258 20606560|+258 823039940|ambmaputo.esteri.it
+S|NE|Ambasciata a Niamey|BP 940, Niamey Niger|+227 20 72 79 88|+227 80 09 66 60|ambniamey.esteri.it
+S|NG|Ambasciata ad Abuja|EU Complex, European Union Crescent Road, Central Business District, Abuja, FCT, Nigeria|+234 2094 602 970|+234 8035 235 848|ambabuja.esteri.it
+S|NI|Ambasciata a Managua|Residencial Las Colinas, Primera Entrada, Calle La Ladera n. 10, Managua|+505 22662918|+505 8739 5381|ambmanagua.esteri.it
+S|NL|Ambasciata all'Aja|Parkstraat 28, 2514 JK Den Haag|+31 70 302 1030|+31 6 51541399|amblaja.esteri.it
+S|NO|Ambasciata a Oslo|Inkognitogata 7, 0258 Oslo|+47 23 08 49 00|+47 92 42 42 70|amboslo.esteri.it
+S|NZ|Ambasciata a Wellington|34-38 Grant Road, Thorndon, Wellington 6011, NZ|+64 4 4735339|+64 27 444 8259|ambwellington.esteri.it
+S|OM|Ambasciata a Mascate|Shatti Al Qurum, Way 3034 House 2697, Muscat, Sultanate of Oman|+968 2469 3727|+968 9933 2655|ambmascate.esteri.it
+S|PA|Ambasciata a Panama|PH Plaza 58, 6° piano, Calle 58 Este con Ricardo Arango, Obarrio, Panamá|+507 225 8948|+507 6942 7852|ambpanama.esteri.it
+S|PE|Ambasciata a Lima|Av.Giuseppe Garibaldi, 298 -Jesus Maria, Lima15072|+51 1 4632727|+51 997 232 073|amblima.esteri.it
+S|PH|Ambasciata a Manila|5th Floor, Tower B, One Campus Place, McKinley Hill, Taguig City, Metro Manila, Philippines|+63 2 8892 4531|+63 917 5375 071|ambmanila.esteri.it
+S|PK|Ambasciata a Islamabad|Plot. No. 196-208, G-5, Diplomatic Enclave,44000, Islamabad, Pakistan|+92 51 6109501||ambislamabad.esteri.it
+S|PL|Ambasciata a Varsavia|Plac Dabrowskiego, 6, 00055 Varsavia|+48 22 8263471|+48 605 322 772|ambvarsavia.esteri.it
+S|PT|Ambasciata a Lisbona|Largo Conde Pombeiro, 6, 1150-100 Lisbona|+351 213 515 320|+351 919 523 500|amblisbona.esteri.it
+S|PY|Ambasciata ad Asunción|Quesada 5871 c/ Natalicio González, 001416, Asunción (Paraguay)|+595 21 615620|+595 981 469722|ambassunzione.esteri.it
+S|QA|Ambasciata a Doha|Alfardan Office Tower, 23° piano, 61 Al Funduq Street, West Bay, P.O. BOX 4188, Doha, Qatar|+974 44831828|+974 55513365|ambdoha.esteri.it
+S|RO|Ambasciata a Bucarest|Str. Nicolae Iorga 28-30, 010436, Bucarest|+40 21 305 21 00|+40 722 314 803|ambbucarest.esteri.it
+S|RS|Ambasciata a Belgrado|Bircaninova ulica 11, 11000 Belgrado|+381 11 3066100|+381 63 243652|ambbelgrado.esteri.it
+S|RU|Ambasciata a Mosca|Denezhny Pereulok, 5, 119002 Mosca, Russia|+7 495 796 96 91||ambmosca.esteri.it
+S|SA|Ambasciata a Riad|3639 Amr Aldamri St., P.O. Box 94389, Riad 11693, Regno dell’Arabia Saudita|+966 11 4881212|+966 505 254 792|ambriad.esteri.it
+S|SD|Ambasciata per il Sudan (uffici ad Addis Abeba, Etiopia)|Villa Italia Kebenà P.O. Box 1105 Addis Abeba|+251 11 1139705||ambkhartoum.esteri.it
+S|SE|Ambasciata a Stoccolma|Djurgårdsvägen 174, 11521 Stoccolma|+46 8 54567100|+46 703 177132|ambstoccolma.esteri.it
+S|SG|Ambasciata a Singapore|09 Raffles Place, #33-01 Republic Plaza, Singapore 048619|+65 6250 6022|+65 9062 9004|ambsingapore.esteri.it
+S|SI|Ambasciata a Lubiana|Snežniška ulica 8, 1000 Ljubljana|+386 1 4262194|+386 41 736773|amblubiana.esteri.it
+S|SK|Ambasciata a Bratislava|Palisády 49, 811 06 Bratislava|+421 2 59800011|+421 903 422 085|ambbratislava.esteri.it
+S|SM|Ambasciata a San Marino|Viale Antonio Onofri, 117, 47890 San Marino|+39 0549 991146|+39 335 8161017|ambsanmarino.esteri.it
+S|SN|Ambasciata a Dakar|Rue Alpha Hachamiyou Tall, c.p.18524, B.P.348|+221 33 8892636|+221 78 3090 714|ambdakar.esteri.it
+S|SO|Ambasciata a Mogadiscio|Aeroporto Internazionale Aden Adde, International Campus, Mogadiscio|+252 61 65 84 765|+252 771678851|ambmogadiscio.esteri.it
+S|SV|Ambasciata a San Salvador|Calle la Reforma n. 158, Colonia San Benito, San Salvador|+503 2267 0400|+503 78610870|ambsansalvador.esteri.it
+S|SY|Ambasciata a Damasco||+963 11 3338338|+963 992 550 555|ambdamasco.esteri.it
+S|TH|Ambasciata a Bangkok|87 Wireless (Withayu) Road, Lumpini, Phatumwan, Bangkok 10330|+66 2 250 4970|+66 81 825 6103|ambbangkok.esteri.it
+S|TM|Ambasciata ad Ashgabat|139/A Azady Street, 744000 Ashgabat (Turkmenistan)|+993 12 369212|+993 61 17 42 71|ambashgabat.esteri.it
+S|TN|Ambasciata a Tunisi|1, Rue de Florence (ex Rue de l’ Alhambra), Mutuelleville, 1002 Tunisi|+216 71 892231|+216 98 301 496|ambtunisi.esteri.it
+S|TR|Ambasciata ad Ankara|Atatürk Bulvarı n. 118, 06680 Kavaklıdere, Ankara|+90 312 4574 200|+90 532 374 8177|ambankara.esteri.it
+S|TZ|Ambasciata a Dar es Salaam|P.O. Box 2106, Lugalo Road, 316, Upanga, Dar es Salaam|+255 22 2115935|+255 754 777701|ambdaressalaam.esteri.it
+S|UA|Ambasciata a Kiev|Vul Yaroslaviv Val, 32-B 01054 Kiev|+380 44 2303100|+380 50 3102111|ambkiev.esteri.it
+S|UG|Ambasciata a Kampala|Plot n.11, Lourdel Road, Nakasero, P.O.Box 4646 Kampala|+256 312 188000|+256 772 750 448|ambkampala.esteri.it
+S|US|Ambasciata a Washington|3000 Whitehaven Street, NW, Washington, DC 20008|+1 202 612 4400|+1 202 612 4411|ambwashingtondc.esteri.it
+S|UY|Ambasciata a Montevideo|José Benito Lamas 2857 / C.P. 12217, 11300 Montevideo, Uruguay|+598 2708 0542|+598 99 647551|ambmontevideo.esteri.it
+S|UZ|Ambasciata a Tashkent|Yusuf Xos Xodjib Str. nr. 40, 100031 Tashkent|+998 71 2521119|+998 90 8081369|ambtashkent.esteri.it
+S|VA|Ambasciata presso la Santa Sede (Roma)|Viale delle Belle Arti, 2, 00196 Roma|+39 06 3264881||ambsantasedevaticano.esteri.it
+S|VE|Ambasciata a Caracas|Calle Sorocaima, Edificio Atrium, P.H. (entre Avenidas Tamanaco y Venezuela), El Rosal, 1060 Caracas|+58 212 9527311|+58 414 272 3600|ambcaracas.esteri.it
+S|VN|Ambasciata a Hanoi|9 Le Phung Hieu, Hoan Kiem, Hanoi|+84 24 38256256|+84 90 3430950|ambhanoi.esteri.it
+S|XK|Ambasciata a Pristina|Via Mujo Ulqinaku n. 9, quartiere Pejton, Pristina|+383 38 244925|+383 48 185 163|ambpristina.esteri.it
+S|ZA|Ambasciata a Pretoria|796, George Avenue,0083 Arcadia, Pretoria|+27 12 423 0000|+27 82 781 5972|ambpretoria.esteri.it
+S|ZM|Ambasciata a Lusaka|Diplomatic Triangle, Embassy Park, Plot n. 5211 Lusaka|+260 211 250755|+260 966 250755|amblusaka.esteri.it
+S|ZW|Ambasciata a Harare|7, Bartholomew Close, Greendale, Harare (Zimbabwe)|+263 242 497373|+263 772 249460|ambharare.esteri.it
+S|AE|Consolato a Dubai|World Trade Centre Sheikh Rashid Tower, 17° Piano|+971 4 331 4167|+971 50 6563375|consdubai.esteri.it
+S|AR|Consolato a Buenos Aires|Reconquista 572, (C1003ABL) Buenos Aires||+54 911 4530 5629|consbuenosaires.esteri.it
+S|AR|Consolato a Córdoba|Av. Vélez Sársfield 360, 5000 Córdoba|+54 351 526 1000|+54 9 351 613 7892|conscordoba.esteri.it
+S|AR|Consolato a Rosario|Montevideo 2182, Rosario (Santa Fe)|+54 341 440 7020|+54 9 341 618 4022|consrosario.esteri.it
+S|AU|Consolato ad Adelaide|215 Port Road, Hindmarsh S.A. 5007|+61 8 83370777|+61 407 618 885|consadelaide.esteri.it
+S|AU|Consolato a Brisbane|199, George Street, 8’ Level, Brisbane 4000|+61 7 32298944|+61 417 600 441|consbrisbane.esteri.it
+S|AU|Consolato a Melbourne|Level 1, 509 St Kilda Road, Melbourne VIC 3004|+61 3 9868 5358|+61 418 396 123|consmelbourne.esteri.it
+S|AU|Consolato a Perth|West Perth, 1292 Hay Street, Secondo piano|+61 8 9322 4500|+61 407 54 1004|consperth.esteri.it
+S|AU|Consolato a Sydney|Level 19, 44 Market Street, SYDNEY NSW 2000|+61 2 9392 7900|+61 410 308768|conssydney.esteri.it
+S|BE|Consolato a Bruxelles|Rue de Livourne, 38, 1000, Bruxelles|+32 2 543 15 50|+32 477 27 86 80|consbruxelles.esteri.it
+S|BR|Consolato a Belo Horizonte|Rua Alagoas 721, CAP 30130-165, Belo Horizonte-MG|+55 31 3508 5100||consbelohorizonte.esteri.it
+S|BR|Consolato a Porto Alegre|Av. Loureiro da Silva, 1940 CEP: 90050-202, Porto Alegre (RS), Brasile|+55 51 3230 8200||consportoalegre.esteri.it
+S|BR|Consolato a Recife|Rua Padre Carapuceiro 706, 13esimo piano, Boa Viagem, Recife. CEP: 51.020-280|+55 81 3035 4700|+55 81 99969 1661|consrecife.esteri.it
+S|BR|Consolato a Rio de Janeiro|Av. Presidente Antonio Carlos, 40 Castelo, 20020-010- Rio de Janeiro (RJ)|+55 21 3534 1315|+55 21 98119 5631|consriodejaneiro.esteri.it
+S|BR|Consolato a San Paolo|Av. Paulista, 1963, Bela Vista, São Paulo, SP, 01311-300, Brazil|+55 11 3549 5699|+55 11 98346 0345|conssanpaolo.esteri.it
+S|CA|Consolato a Montréal|3489 Rue Drummond, Montreal, Quebec H3G 1X6|+1 514 849 8351|+1 514 240 9991|consmontreal.esteri.it
+S|CA|Consolato a Toronto|136 Beverley Street, Toronto (Ontario) M5T 1Y5|+1 416 977 1566|+1 416 456 3355|constoronto.esteri.it
+S|CA|Consolato a Vancouver|Suite 840, 1140 West Pender Street, Vancouver BC, V6E 4G1 (Canada)|+1 604 684 7288|+1 604 418 5541|consvancouver.esteri.it
+S|CH|Consolato a Basilea|Schaffhauserrheinweg, 5, 4058 Basilea|+41 61 690 98 60|+41 79 622 62 61|consbasilea.esteri.it
+S|CH|Consolato a Ginevra|Rue Charles-Galland 14, 1206 Ginevra, Svizzera|+41 22 839 67 44|+41 79 325 39 78|consginevra.esteri.it
+S|CH|Consolato a Lugano|Via Ferruccio Pelli 16, 6900 Lugano||+41 79 670 91 66|conslugano.esteri.it
+S|CH|Consolato a Zurigo|Tödistrasse 65, 8002 Zurigo|+41 44 286 61 11|+41 79 675 32 71|conszurigo.esteri.it
+S|CN|Consolato a Canton|Unit 1403, International Finance Place (IFP), No.8 Huaxia Road, Zhujiang New Town, 510623, Guangzhou|+86 20 3839 6225|+86 135 0000 6700|conscanton.esteri.it
+S|CN|Consolato a Chongqing|Chongqing World Financial Centre (WFC), No.188, Minzu Road Yuzhong District, Chongqing 400010, Repubblica Popolare Cinese|+86 23 6382 2511|+86 139 8325 7845|conschongqing.esteri.it
+S|CN|Consolato a Shanghai|Changle Lu 989, The Center, 19° piano, 200031 Shanghai|+86 21 6596 5900|+86 139 0199 3054|consshanghai.esteri.it
+S|DE|Consolato a Colonia|Universitätsstr. 81, 50931 Köln|+49 221 40087 0|+49 171 9545516|conscolonia.esteri.it
+S|DE|Consolato a Francoforte|Danziger Platz 12, 60314 Francoforte sul Meno|+49 69 7531 0|+49 171 4904491|consfrancoforte.esteri.it
+S|DE|Consolato a Hannover|Freundallee, 27, 30173 Hannover|+49 511 283790||conshannover.esteri.it
+S|DE|Consolato a Monaco di Baviera|Moehlstrasse 3, 81675 Monaco di Baviera|+49 89 4180030|+49 172 8332099|consmonacodibaviera.esteri.it
+S|DE|Consolato a Stoccarda|Lenzhalde, 46, 70192 Stoccarda|+49 711 2563265|+49 176 34203904|consstoccarda.esteri.it
+S|ES|Consolato ad Arona (Tenerife)|Av. Antonio Dominguez, 5, Zentral Center, 5º Planta/Oficina 8, 38650 Playa de Las Américas, Arona (Tenerife)|+34 822 124070|+34 630 051 176|consarona.esteri.it
+S|ES|Consolato a Barcellona|Calle Aribau 185, 08021 Barcellona|+34 930 338 000|+34 659 790 266|consbarcellona.esteri.it
+S|ES|Consolato a Madrid|Calle Agustín de Betancourt n. 3, 28003 Madrid|+34 646 437 890|+34 629 842 287|consmadrid.esteri.it
+S|FR|Consolato a Lione|5, rue du Commandant Faurax, 69006 Lyon|+33 4 78 93 00 17|+33 6 63 63 05 53|conslione.esteri.it
+S|FR|Consolato a Marsiglia|56, Rue d’Alger, 13005 Marsiglia|+33 4 91 18 49 18|+33 6 07 52 04 18|consmarsiglia.esteri.it
+S|FR|Consolato a Metz|7, BD Clemenceau, 57000 Metz|+33 3 87 38 58 70|+33 6 80 71 03 43|consmetz.esteri.it
+S|FR|Consolato a Nizza|72, Boulevard Gambetta, 06048 Nice Cedex 1|+33 4 92 14 40 90|+33 6 03 69 03 57|consnizza.esteri.it
+S|FR|Consolato a Parigi|5 Boulevard Emile Augier, 75116 Parigi|+33 1 44 30 47 00|+33 6 07 22 72 56|consparigi.esteri.it
+S|GB|Consolato a Edimburgo|Italy House, 20-22 East London Street, Edinburgh, EH7 4BQ|+44 131 226 3631|+44 7713 159591|consedimburgo.esteri.it
+S|GB|Consolato a Londra|Harp House 83-86 Farringdon Street London EC4A 4BL.||+44 7850 752 895|conslondra.esteri.it
+S|GB|Consolato a Manchester|The Chancery, secondo piano, 58 Spring Gardens M2 1EW, Manchester|+44 161 243 5956|+44 7387 810771|consmanchester.esteri.it
+S|HK|Consolato a Hong Kong|Suite 3201, Central Plaza, 18 Harbour Road, Wanchai, Hong Kong|+852 2522 0033|+852 9131 5535|conshongkong.esteri.it
+S|HR|Consolato a Fiume|Riva 16, 51000 Fiume|+385 51 355 201|+385 98 414 048|consfiume.esteri.it
+S|IN|Consolato a Bangalore|Vaishnavi Icon, Secondo Piano, 56 Richmond Road, Bangalore, 560025|+91 80 6976 7000|+91 89518 06518|consbangalore.esteri.it
+S|IN|Consolato a Calcutta|5G, Rev. Lalbehari Shah Sarani (già New Road), Alipore, Kolkata, 700027|+91 33 2479 2426|+91 98312 12216|conscalcutta.esteri.it
+S|IN|Consolato a Mumbai|Kanchanjunga, Piano Terra, 72 G.Deshmukh Marg, Mumbai, 400 026|+91 22 4781 9230|+91 98201 54078|consmumbai.esteri.it
+S|JP|Consolato a Osaka|Nakanoshima Festival Tower 17F, 2-3-18 Nakanoshima, Kita-ku, Osaka 530-0005|+81 6 4706 5820|+81 90 3350 1561|consosaka.esteri.it
+S|MA|Consolato a Casablanca|21, Avenue Hassan Souktani, 20000 Casablanca|+212 522 437070|+212 661 217 332|conscasablanca.esteri.it
+S|PS|Consolato a Gerusalemme|Gerusalemme, Katamon 16, Kaf Tet Benovember St.|+972 2 5618966|+972 50 532 7166|consgerusalemme.esteri.it
+S|RU|Consolato a Mosca|Yakimanskaya Naberezhnaya, 10, 119180 Mosca|+7 495 796 96 92|+7 906 038 24 41|consmosca.esteri.it
+S|RU|Consolato a San Pietroburgo|Teatralnaja Ploshad, 10, 190068 San Pietroburgo|+7 812 679 45 81|+7 921 936 51 91|conssanpietroburgo.esteri.it
+S|SA|Consolato a Gedda|Prince Faisal Bin Fahad Street, Building No. 6535, Al Shati District, P.O.Box 215 Jeddah|+966 12 6421451|+966 50 667 8310|consgedda.esteri.it
+S|SI|Consolato a Capodistria|Belvedere, 2, 6000 Capodistria|+386 5 6273747|+386 64 298224|conscapodistria.esteri.it
+S|TR|Consolato a Istanbul|Tom Tom Kaptan Sokak, 5, 34433 Beyoglu|+90 212 243 1024||consistanbul.esteri.it
+S|TR|Consolato a Smirne|Akdeniz Mh. Şehit Fethi Bey Caddesi No. 55, Konak / Izmir|+90 232 463 6676|+90 532 677 3273|consizmir.esteri.it
+S|US|Consolato a Boston|600 Atlantic Avenue, Boston, Ma 02210|+1 617 722 9201||consboston.esteri.it
+S|US|Consolato a Chicago|150 N Michigan Ave, Ste 1500, Chicago, IL, 60601|+1 312 467 1550|+1 312 909 0304|conschicago.esteri.it
+S|US|Consolato a Detroit|400 Renaissance Center, Suite 950 (piano nono), Detroit, Michigan (USA) 48243|+1 313 963 8560|+1 313 605 6700|consdetroit.esteri.it
+S|US|Consolato a Filadelfia|1818 Market Street, Suite 910, Philadelphia PA 19103|+1 215 478 6971|+1 215 287 7439|consfiladelfia.esteri.it
+S|US|Consolato a Houston|1330 POST OAK BLVD STE 1950 HOUSTON TX 77056|+1 713 850 7520|+1 713 459 2110|conshouston.esteri.it
+S|US|Consolato a Los Angeles|12424 Wilshire Blvd; suite 1400; Los Angeles, CA 90025|+1 310 820 0622|+1 310 433 5422|conslosangeles.esteri.it
+S|US|Consolato a Miami|4000 Ponce de Leon Blvd, suite 590, Coral Gables FL 33146|+1 305 374 6322|+1 305 753 0532|consmiami.esteri.it
+S|US|Consolato a New York|690 Park Avenue, New York, NY 10065|+1 212 737 9100|+1 917 294 9881|consnewyork.esteri.it
+S|US|Consolato a San Francisco|2590 Webster Street, San Francisco, CA 94115|+1 415 292 9200|+1 415 999 0094|conssanfrancisco.esteri.it
+S|VN|Consolato a Ho Chi Minh|10° piano, President Place, 93 Nguyen Du, Ben Nghe, Distretto 1, HCMC|+84 28 38275445|+84 778 010 257|conshochiminh.esteri.it
+S|ZA|Consolato a Città del Capo|2 Grey’s Pass, Gardens, Cape Town|+27 21 487 3900|+27 83 398 3010|conscapetown.esteri.it
+S|ZA|Consolato a Johannesburg|37 First Avenue, Houghton Estate, 2198, Johannesburg|+27 11 728 1392|+27 82 854 4725|consjohannesburg.esteri.it
+V|MV|LK
+V|TL|ID
+V|FJ|AU
+V|PG|AU
+V|SB|AU
+V|NR|AU
+V|VU|AU
+V|LS|ZA
+V|MG|ZA
+V|MU|ZA
+V|NA|ZA
+V|GM|SN
+V|CV|SN
+V|GW|SN
+V|KP|KR
