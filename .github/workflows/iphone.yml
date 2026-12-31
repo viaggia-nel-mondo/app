@@ -1,0 +1,61 @@
+# Come il Mac di GitHub costruisce e prova la versione iPhone.
+# Niente account Apple, niente parole segrete. Parte solo quando qualcuno preme "Run workflow"; alla fine si scarica prove-iphone.zip, con le foto delle pagine.
+name: Prova sul finto iPhone
+on:
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: Veloce finché qualcosa non va, poi completa. Apple fa le foto per l'App Store e la versione per i telefoni veri
+        type: choice
+        options:
+          - veloce
+          - completa
+          - apple
+          - ritocco
+          - definitiva
+        default: veloce
+permissions:
+  contents: read
+# Una prova alla volta: due insieme consumerebbero i minuti il doppio.
+concurrency: iphone
+jobs:
+  iphone:
+    name: Prova ${{ inputs.prova }}
+    runs-on: macos-26
+    # Se qualcosa si blocca, non deve mangiarsi i minuti del mese.
+    timeout-minutes: ${{ inputs.prova == 'completa' && 100 || 50 }}
+    env:
+      PROVA: ${{ inputs.prova }}
+      DEVELOPER_DIR: /Applications/Xcode_26.4.app/Contents/Developer
+      # Lo spazio online dei viaggi condivisi: il nome di un progetto Firebase, scritto fra le variabili dell'archivio (Settings, Secrets and variables, Actions, Variables). Senza, quella funzione non si prova.
+      STANZA: ${{ vars.STANZA }}
+    steps:
+      - uses: actions/checkout@v7
+      # La scorta sono i componenti scaricati: si salva una volta sola, perché salvarla costa minuti. Quando cambiano le versioni, si alza il numero qui e in fondo.
+      - name: Riprende la scorta della volta prima
+        id: scorta
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.konan
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: scorta-1
+      - name: Costruisce l'app e la prova
+        run: JAVA_HOME="$JAVA_HOME_21_arm64" bash iphone/strumenti/finto-iphone.sh
+      - name: Consegna le foto e gli appunti
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: prove-iphone.zip
+          archive: false
+          retention-days: 14
+      - name: Tiene la scorta per la prossima volta
+        if: always() && steps.scorta.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.konan
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: scorta-1
