@@ -1,0 +1,36 @@
+# Mette al loro posto i sorgenti di codice.zip. Dalla pagina web si caricano al massimo 100 file per volta, e qui sono molti di più.
+# Parte da solo quando si carica un codice.zip nuovo. I file vecchi lasciano il posto a quelli del pacco, e il pacco sparisce.
+# I fogli di istruzioni in .github non li può cambiare: quelli si caricano a mano.
+name: Aggiorna il codice
+on:
+  push:
+    paths: [codice.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: aggiorna
+jobs:
+  aggiorna:
+    name: Apre codice.zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sostituisce i file
+        run: |
+          set -eu
+          nuovo="$RUNNER_TEMP/nuovo"
+          unzip -q codice.zip -d "$nuovo"
+          # Un pacco sbagliato non deve cancellare quello che c'è.
+          for f in LICENSE README.md app/app/build.gradle.kts iphone/app/build.gradle.kts; do test -f "$nuovo/$f"; done
+          versione=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' "$nuovo/app/app/build.gradle.kts")
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -R "$nuovo/." .
+          chmod +x app/gradlew iphone/gradlew iphone/strumenti/*.sh
+          git config user.name "Viaggia nel mondo"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nessuna novità"; exit 0; fi
+          git commit -q -m "Versione $versione"
+          git push -q
+          echo "Pubblicata la versione $versione: $(git ls-files | wc -l) file" >> "$GITHUB_STEP_SUMMARY"
