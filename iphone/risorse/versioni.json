@@ -1,5 +1,14 @@
 [
   {
+    "v": "3.0.3",
+    "data": "2 gennaio 2027",
+    "titolo": "Il giorno giusto",
+    "nuovo": [],
+    "corretto": [
+      "La schermata o la foto di un biglietto stampato dal browser poteva ancora prendere il giorno della stampa al posto di quello del viaggio. Se hai salvato un treno con il giorno sbagliato, caricalo di nuovo: si corregge da solo",
+      "Il giorno si legge anche quando la foto attacca o scambia qualche segno, per esempio \"Mar.3,2027\""
+    ]
+  },  {
     "v": "3.0.2",
     "data": "2 gennaio 2027",
     "titolo": "Il treno letto giusto",

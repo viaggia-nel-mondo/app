@@ -87,9 +87,9 @@ data class Ticket(
     /** Lo stesso biglietto letto due volte, per esempio dalla mail e dalla carta d'imbarco. */
     fun same(o: Ticket): Boolean = reread(o) || kind == o.kind && date != null && date == o.date && person(o) && if (kind == TicketKind.VOLO) fromCode == o.fromCode && toCode == o.toCode && fromCode.isNotBlank() && (number.isBlank() || o.number.isBlank() || number == o.number)
     else (barcode.isNotBlank() && barcode == o.barcode) || chair(o) && (if (kind == TicketKind.TRENO) line.isNotEmpty() && line == o.line && (code.isBlank() || o.code.isBlank() || code == o.code) else kind == TicketKind.EVENTO && (time == null || o.time == null || time == o.time) && (code.isNotBlank() && code == o.code || name.isNotBlank() && Match.score(name, o.name) >= .8 && (code.isBlank() || o.code.isBlank())))
-    /** Lo stesso treno letto di nuovo ma con un altro giorno: una delle due letture era sbagliata, il biglietto è uno. Si riconosce dal codice; senza codice, dal posto salvato prima della 3.0.2, quando negli Shinkansen la lettera si perdeva. */
+    /** Lo stesso treno letto di nuovo ma con un altro giorno: una delle due letture era sbagliata, il biglietto è uno. Si riconosce dal codice; senza codice, dal numero di prenotazione insieme a carrozza e posto, o dal posto salvato prima della 3.0.2, quando negli Shinkansen la lettera si perdeva. */
     private fun reread(o: Ticket) = kind == TicketKind.TRENO && kind == o.kind && line.isNotEmpty() && line == o.line && (chair(o) || bench == o.bench) && if (barcode.isNotBlank() && o.barcode.isNotBlank()) barcode == o.barcode
-        else Shinkansen.named(number) && Shinkansen.named(o.number) && coach.isNotBlank() && coach == o.coach && bench.isNotEmpty() && bench == o.bench && seat.none(Char::isLetter) && o.seat.any(Char::isLetter) && (code.isBlank() || o.code.isBlank() || code == o.code)
+        else code.isNotBlank() && code.equals(o.code, true) && coach.isNotBlank() && coach == o.coach && seat.isNotBlank() && o.seat.isNotBlank() && chair(o) || Shinkansen.named(number) && Shinkansen.named(o.number) && coach.isNotBlank() && coach == o.coach && bench.isNotEmpty() && bench == o.bench && seat.none(Char::isLetter) && o.seat.any(Char::isLetter) && (code.isBlank() || o.code.isBlank() || code == o.code)
     private val bench get() = Regex("\\d{1,3}").find(seat)?.value.orEmpty()
     /** Il numero del treno senza il nome: "FR 9617" e "Frecciarossa 9617" sono la stessa corsa. */
     private val line get() = Regex("\\d{1,5}").find(number)?.value.orEmpty()
@@ -119,7 +119,7 @@ data class Ticket(
 
     /** I dati nuovi vincono, quelli che mancano restano. */
     fun merge(old: Ticket) = copy(
-        id = old.id, way = if (old.hand && !hand || way == Way.INTERNO) old.way else way, hand = hand || old.hand, remind = remind || old.remind, apart = apart + old.apart, name = name.ifBlank { old.name }, from = from.ifBlank { old.from }, to = to.ifBlank { old.to }, time = time ?: old.time, arrDate = arrDate ?: old.arrDate, arrTime = arrTime ?: old.arrTime,
+        id = old.id, way = if (old.hand && !hand || way == Way.INTERNO) old.way else way, hand = hand || old.hand, remind = remind || old.remind, apart = apart + old.apart, name = name.ifBlank { old.name }, from = from.ifBlank { old.from }, to = to.ifBlank { old.to }, time = time ?: old.time, arrDate = arrDate ?: old.arrDate.takeIf { date == null || date == old.date }, arrTime = arrTime ?: old.arrTime,
         number = number.ifBlank { old.number }, code = code.ifBlank { old.code }, coach = coach.ifBlank { old.coach }, seat = seat.ifBlank { old.seat }, holder = holder.ifBlank { old.holder }, note = note.ifBlank { old.note },
         barcode = barcode.ifBlank { old.barcode }, format = if (barcode.isBlank()) old.format else format, files = files.ifEmpty { old.files }, tz = tz.ifBlank { old.tz }, whole = whole ?: old.whole,
     )
@@ -248,7 +248,7 @@ object TicketText {
     private val few = Regex("(?i)\\b(?:(?:reservation|booking) (?:code|number|no\\b\\.?)|prenotazione(?: n\\.?)?)[ :.#]*(\\d{4})\\b(?![/.:-]?\\d)")
     private val label = Regex("(?i)^(?:da|a|from|to|partenza|arrivo|departure|arrival|depart|arrive|von|nach|ab|an|salida|llegada|départ|arrivée|stazione di (?:partenza|arrivo))\\b\\s*:?\\s*")
     private val noise = Regex("(?i)carrozza|coach|posto|seat|pnr|codice|biglietto|ticket|€|eur\\b|prezzo|price|adult|passegg|passeng|classe|class|offerta|tariffa|durata|duration|cambi|treno|train\\b|frecc|italo|regionale|intercity|data|date|acquist|emess|issued|gate|imbarco|boarding|conferma|servizio|nome|name|\\bore\\b|minut|^time\\b|^orari|reservation|^(?:${Shinkansen.TRAINS})\\b")
-    private val bought = Regex("(?i)acquist|emess|issued|purchas|pagat|paid|stampat|printed|valid|scad|rimbors|entro|until")
+    internal val bought = Regex("(?i)acquist|emess|issued|purchas|pagat|paid|stampat|printed|valid|scad|rimbors|entro|until")
 
     // Il riconoscimento a volte spezza il codice: "XY 12ZW".
     private val split = Regex("\\bPNR\\s*[:.#]?\\s*([A-Z0-9]{1,5} [A-Z0-9]{1,5})\\b")

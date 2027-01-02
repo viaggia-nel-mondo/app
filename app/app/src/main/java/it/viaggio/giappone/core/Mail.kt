@@ -159,7 +159,8 @@ object Dates {
     private val iso = Regex("(?<!\\d)(20\\d\\d)\\s?[-/.年]\\s?(\\d{1,2})\\s?[-/.月]\\s?(\\d{1,2})(?!\\d)")
     private val number = Regex("(?<![\\d/.-])(\\d{1,2})(?:/(\\d{1,2})/(20\\d\\d|\\d\\d)|[.-](\\d{1,2})[.-](20\\d\\d))(?![\\d/])")
     private val dayFirst = Regex("(?i)(?<!\\d)(\\d{1,2})(?:st|nd|rd|th|º|°)?[,.]?\\s+(?:de |di |of )?($word)\\b\\.?,?(?:\\s+(?:de |del )?(20\\d\\d))?")
-    private val monthFirst = Regex("(?i)\\b($word)\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?!:)(?:,?\\s+(20\\d\\d))?")
+    // Nelle foto punto e virgola si confondono e gli spazi spariscono: "Mar.3,2027", "Mar, 3. 2027".
+    private val monthFirst = Regex("(?i)\\b($word)(?:\\.\\s*|\\s+|,\\s?(?=\\d{1,2}\\s?[,.]?\\s?20\\d\\d))(\\d{1,2})(?:st|nd|rd|th)?\\b(?!:)(?:(?:\\s?[,.]\\s*|\\s+)(20\\d\\d)(?!\\d))?")
 
     /** Senza anno vale la prima volta che quel giorno arriva dopo [after], di solito la data della mail. */
     fun days(s: String, after: LocalDate): List<Day> {

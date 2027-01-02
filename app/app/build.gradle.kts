@@ -30,8 +30,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Per Android sono due app diverse, con dati separati: chi ha l'APK porta i viaggi con una copia. Il numero in più distingue i due file.
-        versionCode = if (play) 41 else 40
-        versionName = "3.0.2"
+        versionCode = if (play) 43 else 42
+        versionName = "3.0.3"
         buildConfigField("String", "SEAL", "\"$seal\"")
         buildConfigField("boolean", "PLAY", "$play")
         buildConfigField("String", "CONTACT", "\"$contact\"")
