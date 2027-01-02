@@ -11,7 +11,7 @@ val keys = Properties().apply {
 }
 
 // Chiave del formato .viaggio. Questa è di prova: quella delle versioni degli store non è pubblica, e le loro copie qui non si aprono.
-val seal = providers.environmentVariable("COPIE_KEY").getOrElse("0".repeat(64)).trim().also { require(it.length == 64) }
+val seal = providers.environmentVariable("COPIE_KEY").getOrElse("3eafe77787bfa4e86dae5b8cc8e50abdb7f0e57a245793986c726bd3eef887c5").trim().also { require(it.length == 64) }
 
 val phone = hasProperty("phone")
 // -Pplay: il pacchetto per Google Play (bundleRelease). Senza la ricerca nella posta, che Google lascia solo a chi supera verifiche apposta.
@@ -30,8 +30,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Per Android sono due app diverse, con dati separati: chi ha l'APK porta i viaggi con una copia. Il numero in più distingue i due file.
-        versionCode = if (play) 39 else 38
-        versionName = "3.0.1"
+        versionCode = if (play) 41 else 40
+        versionName = "3.0.2"
         buildConfigField("String", "SEAL", "\"$seal\"")
         buildConfigField("boolean", "PLAY", "$play")
         buildConfigField("String", "CONTACT", "\"$contact\"")

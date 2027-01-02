@@ -48,7 +48,7 @@ fun TransitScreen(vm: AppViewModel) {
     val now = rememberNow(); val today = now.atZone(from.pos.zone).toLocalDate(); val wanted = whenAt?.toLocalDate() ?: today
     // Con la pagina aperta su "Adesso" i ritardi si rileggono da soli, ma non all'infinito: il servizio è gratuito.
     val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
-    LaunchedEffect(vm.tripRound, whenAt == null) { if (whenAt == null) owner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) { repeat(15) { kotlinx.coroutines.delay(120_000); vm.refreshTrip() } } }
+    LaunchedEffect(vm.tripRound, whenAt == null) { if (whenAt == null) owner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) { repeat(6) { kotlinx.coroutines.delay(300_000); vm.refreshTrip() } } }
     Adaptive(if (shown == null || goalSpot == null) null else { m -> TripMap(m, from.pos, goalSpot.pos, shown) }) { two -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp, 12.dp, 12.dp, 12.dp + LocalBarSpace.current), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item {
             Text("Trasporti", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
@@ -118,6 +118,7 @@ fun TransitScreen(vm: AppViewModel) {
         }
         if (vm.vias.size < 2 && vm.tTo != null) item { GlassButton({ pick = "via" }) { Text("+ Sosta in un'altra stazione") } }
         item { Text("Orari da Transitous, uscite delle stazioni da OpenStreetMap. Il pallino ● indica una corsa seguita in diretta: ritardo e binario arrivano dalla compagnia. Le altre hanno solo l'orario previsto. Alcune compagnie di pullman non pubblicano gli orari: se ne manca uno, o prima di un treno importante, controlla con Google Maps.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        item { OpenLinks() }
     } }
     val extra = (listOf(vm.here) + vm.lodgings.map { Spot(it.name, it.pos) }).distinctBy { it.pos }
     when (pick) {

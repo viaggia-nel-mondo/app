@@ -60,7 +60,7 @@ class Http(private val cacheDir: File, private val userAgent: () -> String) {
     suspend fun reachable(): Boolean = withContext(Dispatchers.IO) {
         val c = client.newBuilder().connectTimeout(6, TimeUnit.SECONDS).callTimeout(8, TimeUnit.SECONDS).followRedirects(false).build()
         listOf("https://api.open-meteo.com/", "https://api.transitous.org/", "https://photon.komoot.io/").any { u ->
-            try { c.newCall(Request.Builder().url(u).head().header("User-Agent", "ViaggioApp").build()).execute().use { true } } catch (_: IOException) { false }
+            try { c.newCall(Request.Builder().url(u).head().header("User-Agent", userAgent()).build()).execute().use { true } } catch (_: IOException) { false }
         }
     }
 

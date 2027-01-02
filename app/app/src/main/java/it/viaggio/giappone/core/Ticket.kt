@@ -85,8 +85,12 @@ data class Ticket(
     }
 
     /** Lo stesso biglietto letto due volte, per esempio dalla mail e dalla carta d'imbarco. */
-    fun same(o: Ticket): Boolean = kind == o.kind && date != null && date == o.date && person(o) && if (kind == TicketKind.VOLO) fromCode == o.fromCode && toCode == o.toCode && fromCode.isNotBlank() && (number.isBlank() || o.number.isBlank() || number == o.number)
+    fun same(o: Ticket): Boolean = reread(o) || kind == o.kind && date != null && date == o.date && person(o) && if (kind == TicketKind.VOLO) fromCode == o.fromCode && toCode == o.toCode && fromCode.isNotBlank() && (number.isBlank() || o.number.isBlank() || number == o.number)
     else (barcode.isNotBlank() && barcode == o.barcode) || chair(o) && (if (kind == TicketKind.TRENO) line.isNotEmpty() && line == o.line && (code.isBlank() || o.code.isBlank() || code == o.code) else kind == TicketKind.EVENTO && (time == null || o.time == null || time == o.time) && (code.isNotBlank() && code == o.code || name.isNotBlank() && Match.score(name, o.name) >= .8 && (code.isBlank() || o.code.isBlank())))
+    /** Lo stesso treno letto di nuovo ma con un altro giorno: una delle due letture era sbagliata, il biglietto è uno. Si riconosce dal codice; senza codice, dal posto salvato prima della 3.0.2, quando negli Shinkansen la lettera si perdeva. */
+    private fun reread(o: Ticket) = kind == TicketKind.TRENO && kind == o.kind && line.isNotEmpty() && line == o.line && (chair(o) || bench == o.bench) && if (barcode.isNotBlank() && o.barcode.isNotBlank()) barcode == o.barcode
+        else Shinkansen.named(number) && Shinkansen.named(o.number) && coach.isNotBlank() && coach == o.coach && bench.isNotEmpty() && bench == o.bench && seat.none(Char::isLetter) && o.seat.any(Char::isLetter) && (code.isBlank() || o.code.isBlank() || code == o.code)
+    private val bench get() = Regex("\\d{1,3}").find(seat)?.value.orEmpty()
     /** Il numero del treno senza il nome: "FR 9617" e "Frecciarossa 9617" sono la stessa corsa. */
     private val line get() = Regex("\\d{1,5}").find(number)?.value.orEmpty()
     internal fun chair(o: Ticket) = seat.isBlank() || o.seat.isBlank() || seat.filter(Char::isLetterOrDigit).equals(o.seat.filter(Char::isLetterOrDigit), true) && (coach.isBlank() || o.coach.isBlank() || coach == o.coach)
@@ -119,6 +123,9 @@ data class Ticket(
         number = number.ifBlank { old.number }, code = code.ifBlank { old.code }, coach = coach.ifBlank { old.coach }, seat = seat.ifBlank { old.seat }, holder = holder.ifBlank { old.holder }, note = note.ifBlank { old.note },
         barcode = barcode.ifBlank { old.barcode }, format = if (barcode.isBlank()) old.format else format, files = files.ifEmpty { old.files }, tz = tz.ifBlank { old.tz }, whole = whole ?: old.whole,
     )
+
+    /** Salvandolo, [old] cambia in qualcosa che si vede. */
+    fun renews(old: Ticket): Boolean { val n = merge(old); return listOf(n.date, n.time, n.arrTime, n.fromText, n.toText, n.coach, n.seat, n.code) != listOf(old.date, old.time, old.arrTime, old.fromText, old.toText, old.coach, old.seat, old.code) }
 
     fun toJson(): JSONObject = JSONObject().put("id", id).put("k", kind.name).put("w", way.name).put("n", name).put("f", from).put("t", to).put("fc", fromCode).put("tc", toCode)
         .putOpt("d", date?.toString()).putOpt("h", time?.toString()).putOpt("ad", arrDate?.toString()).putOpt("ah", arrTime?.toString())
@@ -228,15 +235,19 @@ object BoardingPass {
 
 /** Biglietti letti dal testo riconosciuto in uno screenshot, in un PDF o in una mail. Ogni campo si può correggere. */
 object TicketText {
-    private val train = Regex("(?i)\\b(Frecciarossa(?: 1000)?|Frecciargento|Frecciabianca|Intercity Notte|Intercity|Regionale Veloce|Regionale|Italo(?: treno)?|EuroCity|EuroNight|Nightjet|Eurostar|TGV(?: INOUI| Lyria)?|OUIGO|Intercités|TER|ICE|AVLO|AVE|Alvia|IRYO|Railjet|Thalys|Shinkansen|Nozomi|Hikari|Kodama|Mizuho|Sakura|Hayabusa|Komachi|Kagayaki|Hakutaka|Amtrak|KTX|Treno|Train|Zug|Tren)\\s*(?:n(?:r|um(?:ero)?)?[.°º]?\\s*)?(\\d{1,5})\\b")
+    /** "3-A", "3A" o "7-B, 7-C". */
+    private const val CHAIRS = "\\d{1,3}(?: ?[-–]? ?[A-F])?(?: ?[,/] ?\\d{1,3}(?: ?[-–]? ?[A-F])?)*"
+    private val train = Regex("(?i)\\b(Frecciarossa(?: 1000)?|Frecciargento|Frecciabianca|Intercity Notte|Intercity|Regionale Veloce|Regionale|Italo(?: treno)?|EuroCity|EuroNight|Nightjet|Eurostar|TGV(?: INOUI| Lyria)?|OUIGO|Intercités|TER|ICE|AVLO|AVE|Alvia|IRYO|Railjet|Thalys|Shinkansen|${Shinkansen.TRAINS}|Amtrak|KTX|Treno|Train|Zug|Tren)\\s*(?:n(?:r|o|um(?:ero)?)?[.°º]?\\s*)?(\\d{1,5})\\b(?!\\s?[:/]\\s?\\d)")
     private val short = Regex("\\b(FR|FA|FB|ICN|IC|RV|REG|EC|EN|NJ|RJX?|TGV|ICE|AVE)\\s?(\\d{2,5})\\b")
     private val names = mapOf("FR" to "Frecciarossa", "FA" to "Frecciargento", "FB" to "Frecciabianca", "ICN" to "Intercity Notte", "IC" to "Intercity", "RV" to "Regionale Veloce", "REG" to "Regionale", "EC" to "EuroCity", "EN" to "EuroNight", "NJ" to "Nightjet", "RJ" to "Railjet", "RJX" to "Railjet")
     private val rail = Regex("(?i)trenitalia|italotreno|italo\\b|trenord|eurostar|sncf|renfe|deutsche bahn|\\bDB\\b|öbb|\\bsbb\\b|binario|carrozza|coach|wagen|voiture|railway|\\bJR\\b|stazione|treno|\\btrain\\b|amtrak")
     private val coach = Regex("(?i)\\b(?:carrozza|carr\\.?|coach|car(?: no\\.?| number)?|wagen|voiture|coche|vagone)\\s*[:.]?\\s*(\\d{1,3}|[A-Z])\\b")
-    private val seat = Regex("(?i)\\b(?:post[oi]|seats?(?: no\\.?| number)?|sitzplatz|platz|place assise|place|siège|asiento|plaza)[ ]*[:.]?\\s*(\\d{1,3} ?[A-F]?(?: ?[,/] ?\\d{1,3} ?[A-F]?)*|[A-Z]\\d{1,3})\\b")
-    private val code = Regex("(?i)\\b(?:PNR|CP|codice (?:di )?(?:biglietto|prenotazione|PNR)|booking (?:ref(?:erence)?|code|number)|reservation (?:code|number)|confirmation (?:code|number)|riferimento|référence|localizador|buchungscode|auftragsnummer)\\s*(?:\\(PNR\\)|PNR)?\\s*[:.#]?\\s*([A-Z0-9]{5,10})\\b")
+    private val seat = Regex("(?i)\\b(?:post[oi]|seats?(?: no\\.?| number)?|sitzplatz|platz|place assise|place|siège|asiento|plaza)[ ]*[:.]?\\s*($CHAIRS|[A-Z]\\d{1,3})\\b")
+    private val code = Regex("(?i)\\b(?:PNR|CP|codice (?:di )?(?:biglietto|prenotazione|PNR)|booking (?:ref(?:erence)?|code|number|no\\b\\.?)|reservation (?:code|number|no\\b\\.?)|confirmation (?:code|number)|riferimento|référence|localizador|buchungscode|auftragsnummer)\\s*(?:\\(PNR\\)|PNR)?\\s*[:.#]?\\s*([A-Z0-9]{5,10})\\b")
+    /** Le ferrovie giapponesi numerano le prenotazioni con quattro cifre. */
+    private val few = Regex("(?i)\\b(?:(?:reservation|booking) (?:code|number|no\\b\\.?)|prenotazione(?: n\\.?)?)[ :.#]*(\\d{4})\\b(?![/.:-]?\\d)")
     private val label = Regex("(?i)^(?:da|a|from|to|partenza|arrivo|departure|arrival|depart|arrive|von|nach|ab|an|salida|llegada|départ|arrivée|stazione di (?:partenza|arrivo))\\b\\s*:?\\s*")
-    private val noise = Regex("(?i)carrozza|coach|posto|seat|pnr|codice|biglietto|ticket|€|eur\\b|prezzo|price|adult|passegg|passeng|classe|class|offerta|tariffa|durata|duration|cambi|treno|train\\b|frecc|italo|regionale|intercity|data|date|acquist|emess|issued|gate|imbarco|boarding|conferma|servizio|nome|name|\\bore\\b|minut")
+    private val noise = Regex("(?i)carrozza|coach|posto|seat|pnr|codice|biglietto|ticket|€|eur\\b|prezzo|price|adult|passegg|passeng|classe|class|offerta|tariffa|durata|duration|cambi|treno|train\\b|frecc|italo|regionale|intercity|data|date|acquist|emess|issued|gate|imbarco|boarding|conferma|servizio|nome|name|\\bore\\b|minut|^time\\b|^orari|reservation|^(?:${Shinkansen.TRAINS})\\b")
     private val bought = Regex("(?i)acquist|emess|issued|purchas|pagat|paid|stampat|printed|valid|scad|rimbors|entro|until")
 
     // Il riconoscimento a volte spezza il codice: "XY 12ZW".
@@ -257,39 +268,55 @@ object TicketText {
     fun read(text: String, today: LocalDate, home: String, id: String): Ticket? = read(Bit.lines(text), today, home) { id }.firstOrNull()
 
     /** Più voli nella stessa immagine sono più biglietti. */
-    fun read(bits: List<Bit>, today: LocalDate, home: String, id: () -> String): List<Ticket> {
+    fun read(raw: List<Bit>, today: LocalDate, home: String, id: () -> String): List<Ticket> {
+        val bits = raw.map { b -> tight(b.text).let { if (it == b.text) b else Bit(it, b.left, b.top, b.right, b.bottom) } }
         val lines = bits.map { it.text }; if (lines.isEmpty()) return emptyList()
         val all = lines.joinToString("\n")
-        val number = train.find(all)?.let { m -> val n = m.groupValues[1]; (if (Regex("(?i)treno|train|zug|tren").matches(n)) "Treno" else n.replaceFirstChar { it.uppercase() }) + " " + m.groupValues[2] }
-            ?: short.find(all)?.takeIf { rail.containsMatchIn(all) }?.let { m -> (names[m.groupValues[1]] ?: m.groupValues[1]) + " " + m.groupValues[2] }
+        val number = number(all, rail.containsMatchIn(all))
         val good = lines.filterNot { bought.containsMatchIn(it) }
         val days = good.flatMap { Dates.days(it, today) }.map { it.date }.filter { ChronoUnit.DAYS.between(today, it) in -60..420 }
         val hours = good.flatMap { Dates.hours(it) }.map { it.time }
-        val base = Ticket(id(), date = days.firstOrNull(), code = split.find(all)?.groupValues?.get(1)?.replace(" ", "")?.takeIf { it.length == 6 } ?: code.findAll(all).map { it.groupValues[1] }.firstOrNull { it == it.uppercase() }.orEmpty(), seat = seat.find(all)?.groupValues?.get(1)?.replace(" ", "")?.replace(",", ", ").orEmpty(), holder = holder.find(all)?.groupValues?.get(1)?.trim().orEmpty())
+        val base = Ticket(id(), date = days.firstOrNull(), code = split.find(all)?.groupValues?.get(1)?.replace(" ", "")?.takeIf { it.length == 6 } ?: code.findAll(all).map { it.groupValues[1] }.firstOrNull { it == it.uppercase() }.orEmpty(), seat = seats(all), holder = holder.find(all)?.groupValues?.get(1)?.trim().orEmpty())
         // "TER 1" è un terminal, non un treno regionale: prima si guarda se è un volo.
         fun under(label: Regex, value: Regex) = bits.filter { label.matches(it.text) }.firstNotNullOfOrNull { a -> bits.filter { b -> b.top >= a.bottom - a.height * .4 && b.top - a.bottom < a.height * 2.5 && b.left < a.right && a.left < b.right }.minByOrNull { it.top }?.text?.trim()?.takeIf(value::matches) }
         val chair = under(Regex("(?i)(?:post[oi]|seats?|sitz|siège|asiento)\\W*"), Regex("\\d{1,2} ?[A-K]")) ?: Regex("(?i)\\b(?:posto|seat|sitz|siège|asiento)\\W{0,3}(\\d{1,2} ?[A-K])\\b").find(all)?.groupValues?.get(1)
         val pnr = base.code.ifEmpty { under(Regex("(?i)(?:PNR|codice (?:di )?prenotazione|booking (?:ref(?:erence)?|code)|confirmation (?:code|number))\\W*"), Regex("[A-Z0-9]{6}")).orEmpty() }
-        if (number == null || !rail.containsMatchIn(all)) FlightText.read(bits, today, base.copy(seat = chair?.replace(" ", "").orEmpty(), code = pnr), id).takeIf { it.isNotEmpty() }?.let { return Journey.arrange(it, home) }
+        // Il codice sotto al QR di uno Shinkansen può cominciare con la sigla di una compagnia aerea, "AF12 0C6E": il nome del treno basta.
+        val fast = Shinkansen.named(number) && !flying.containsMatchIn(all)
+        if (!fast && (number == null || !rail.containsMatchIn(all))) FlightText.read(bits, today, base.copy(seat = chair?.replace(" ", "").orEmpty(), code = pnr), id).takeIf { it.isNotEmpty() }?.let { return Journey.arrange(it, home) }
         if (number == null && !rail.containsMatchIn(all)) return listOfNotNull(EventText.read(bits, today, base))
         rides(bits, today, base, id)?.let { return it }
-        return listOf(ride(good, hours, base.copy(number = number.orEmpty()), all, today))
+        // In colonna "Carrozza" e "Posto" stanno una accanto all'altra, e i loro numeri sotto.
+        val one = ride(good, hours, base.copy(number = number.orEmpty()), all, today)
+        return listOf(one.copy(seat = under(Regex("(?i)(?:post[oi]|seats?|sitz(?:platz)?|siège|asiento)\\W*"), Regex(CHAIRS))?.let(::chairs) ?: one.seat, coach = under(Regex("(?i)(?:carrozza|coach|car(?: no\\.?)?|wagen|voiture)\\W*"), Regex("\\d{1,3}")) ?: one.coach,
+            code = one.code.ifEmpty { few.find(all)?.groupValues?.get(1).orEmpty() }))
     }
 
     private fun ride(good: List<String>, hours: List<LocalTime>, base: Ticket, all: String, today: LocalDate): Ticket {
-        val (from, to) = stations(good, today)
-        val dep = hours.firstOrNull(); val arr = hours.drop(1).firstOrNull { it != dep }
+        val (from, to) = stations(good, today, Shinkansen.named(base.number))
+        // "08:05 → 09:32" sulla stessa riga vale più di ogni altra ora della pagina.
+        val span = good.firstNotNullOfOrNull { s -> Dates.hours(s).takeIf { h -> h.size == 2 && (arrow.containsMatchIn(s.substring(h[0].range.last + 1, h[1].range.first)) || clock.containsMatchIn(s)) } }
+        val dep = span?.get(0)?.time ?: hours.firstOrNull(); val arr = span?.get(1)?.time ?: hours.drop(1).firstOrNull { it != dep }
         return base.copy(kind = TicketKind.TRENO, from = from, to = to, time = dep, arrTime = arr, arrDate = base.date?.let { d -> if (dep != null && arr != null && arr < dep) d.plusDays(1) else null }, coach = coach.find(all)?.groupValues?.get(1).orEmpty())
     }
 
-    private fun number(s: String): String? = train.find(s)?.let { m -> val n = m.groupValues[1]; (if (Regex("(?i)treno|train|zug|tren").matches(n)) "Treno" else n.replaceFirstChar { it.uppercase() }) + " " + m.groupValues[2] } ?: short.find(s)?.let { m -> (names[m.groupValues[1]] ?: m.groupValues[1]) + " " + m.groupValues[2] }
+    /** Il treno con il suo nome vale più di "treno" e basta. [brief]: accettare anche le sigle, come "FR 9617". */
+    private fun number(s: String, brief: Boolean = true): String? = train.findAll(s).toList().let { l -> l.firstOrNull { !plain.matches(it.groupValues[1]) } ?: l.firstOrNull() }?.let { m ->
+        val n = m.groupValues[1]; (if (common.matches(n)) "Treno" else if (Shinkansen.named(n)) n.lowercase().replaceFirstChar { it.uppercase() } else n.replaceFirstChar { it.uppercase() }) + " " + m.groupValues[2] } ?: short.find(s)?.takeIf { brief }?.let { m -> (names[m.groupValues[1]] ?: m.groupValues[1]) + " " + m.groupValues[2] }
+    private val common = Regex("(?i)treno|train|zug|tren"); private val plain = Regex("(?i)treno|train|zug|tren|shinkansen")
+    private val arrow = Regex("[→➔➜➝➡⟶⇒»>]"); private val clock = Regex("(?i)^(?:time|orario)\\b\\s*:?\\s*\\d"); private val flying = Regex("(?i)\\bflight\\b|\\bvol[oi]\\b|boarding pass|carta d.imbarco")
+    /** Nelle foto i due punti restano spesso staccati: "08 : 05". */
+    private val loose = Regex("(?<![\\d:.,/])([01]?\\d|2[0-3])(?: :|: | : )([0-5]\\d)(?![\\d:])(?![.,]\\d)(?!\\s?\\p{L})")
+    private fun tight(s: String) = if (':' in s) loose.replace(s) { it.groupValues[1] + ":" + it.groupValues[2] } else s
+    private fun chairs(s: String) = s.replace(" ", "").replace(Regex("(?<=\\d)[-–](?=\\p{L})"), "").replace(",", ", ")
+    private fun seats(s: String) = seat.find(s)?.groupValues?.get(1)?.let(::chairs).orEmpty()
     /** Andata e ritorno, o un cambio: più treni scritti insieme. Il numero può stare in testa o in coda alla sua corsa: vale il taglio che dà corse complete. */
     private fun rides(bits: List<Bit>, today: LocalDate, base: Ticket, id: () -> String): List<Ticket>? {
         val l = bits.map { it.text }; val at = l.indices.mapNotNull { i -> number(l[i])?.let { i to it } }.distinctBy { it.second.filter(Char::isDigit) }; if (at.size !in 2..8) return null
         fun part(from: Int, until: Int, n: String, day: LocalDate?): Ticket {
             val good = l.subList(from, until).filterNot { bought.containsMatchIn(it) }; val all = good.joinToString("\n")
             val d = good.flatMap { Dates.days(it, today) }.map { it.date }.firstOrNull { ChronoUnit.DAYS.between(today, it) in -60..420 } ?: day
-            return ride(good, good.flatMap { Dates.hours(it) }.map { it.time }, base.copy(id = id(), number = n, date = d, seat = seat.find(all)?.groupValues?.get(1)?.replace(" ", "")?.replace(",", ", ").orEmpty()), all, today)
+            return ride(good, good.flatMap { Dates.hours(it) }.map { it.time }, base.copy(id = id(), number = n, date = d, seat = seats(all)), all, today)
         }
         fun whole(t: List<Ticket>) = t.all { it.date != null && it.time != null && it.arrTime != null && it.from.isNotBlank() && it.to.isNotBlank() && !it.from.equals(it.to, true) }
         fun chain(cut: (Int) -> Pair<Int, Int>): List<Ticket> { var day = base.date; return at.indices.map { k -> val (a, b) = cut(k); part(a, b, at[k].second, day).also { day = it.date ?: day } } }
@@ -298,11 +325,17 @@ object TicketText {
         return sequenceOf({ k: Int -> lead[k] to (lead.getOrNull(k + 1) ?: l.size) }, { k: Int -> (if (k == 0) 0 else at[k - 1].first + 1) to at[k].first + 1 }).map(::chain).firstOrNull(::whole)
     }
 
+    private val edge = charArrayOf(' ', '-', '–', '·', ',', ':', '|', '(', ')', '.', '•', '>', '→', '➔', '➜', '➝', '➡', '⟶', '⇒', '»'); private val lone = Regex("[→➔➜➝➡⟶⇒»>↓▼▶]+")
+    /** Solo i giorni della settimana: Venezia e Domodossola cominciano allo stesso modo ma sono stazioni. */
+    private val weekday = Regex("(?i)(?:lun(?:ed[iì])?|mar(?:ted[iì])?|mer(?:coled[iì])?|gio(?:ved[iì])?|ven(?:erd[iì])?|sab(?:ato)?|dom(?:enica)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r?s?(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\\.?")
     /** Le stazioni stanno accanto agli orari, sotto agli orari, dopo "da" e "a" oppure divise da una freccia. */
-    private fun stations(l: List<String>, today: LocalDate): Pair<String, String> {
-        fun clean(s: String): String { var t = s; Dates.days(s, today).map { it.range } .plus(Dates.hours(s).map { it.range }).sortedByDescending { it.first }.forEach { r -> if (r.last < t.length) t = t.removeRange(r) }; return t.replace(label, "").trim(' ', '-', '–', '·', ',', ':', '|', '(', ')', '.', '•', '>') }
-        fun ok(s: String) = s.length in 3..40 && s.count(Char::isLetter) >= 3 && s.count(Char::isDigit) <= 2 && !noise.containsMatchIn(s) && !Regex("(?i)^(?:lun|mar|mer|gio|ven|sab|dom)\\w*$").matches(s)
-        for (s in l) { val p = clean(s).split(Regex("\\s*(?:→|➔|➜|»|->|>|⟶)\\s*|\\s+[-–]\\s+")); if (p.size == 2 && p.all { ok(it.trim()) }) return p[0].trim() to p[1].trim() }
+    private fun stations(l: List<String>, today: LocalDate, japan: Boolean): Pair<String, String> {
+        fun clean(s: String): String { var t = s; Dates.days(s, today).map { it.range } .plus(Dates.hours(s).map { it.range }).sortedByDescending { it.first }.forEach { r -> if (r.last < t.length) t = t.removeRange(r) }; return t.replace(label, "").trim(*edge) }
+        fun ok(s: String) = s.length in 3..40 && s.count(Char::isLetter) >= 3 && s.count(Char::isDigit) <= 2 && !noise.containsMatchIn(s) && !weekday.matches(s)
+        if (japan) Shinkansen.stops(l.map(::clean))?.let { return it }
+        // La freccia può essere una scritta a sé, oppure restare attaccata a uno solo dei due nomi.
+        val joined = l.indices.mapNotNull { i -> val s = l[i]; val a = l.getOrNull(i - 1); val b = l.getOrNull(i + 1); if (lone.matches(s)) a?.let { b?.let { "$a → $b" } } else if (b != null && arrow.containsMatchIn(s.takeLast(1))) "$s $b" else if (a != null && arrow.containsMatchIn(s.take(1))) "$a $s" else null }
+        for (s in l + joined) { val p = clean(s).split(Regex("\\s*(?:→|➔|➜|➝|➡|⇒|»|->|>|⟶)\\s*|\\s+[-–]\\s+")).map { it.trim(*edge) }; if (p.size == 2 && p.all(::ok)) return p[0] to p[1] }
         val named = l.indices.filter { label.containsMatchIn(l[it]) }.mapNotNull { i -> clean(l[i]).takeIf(::ok) ?: l.getOrNull(i + 1)?.let(::clean)?.takeIf(::ok) }.distinct()
         if (named.size >= 2) return named[0] to named[1]
         // Orari da soli su una riga: la stazione può stare sempre sopra oppure sempre sotto.

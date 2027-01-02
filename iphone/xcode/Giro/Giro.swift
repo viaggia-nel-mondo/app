@@ -26,7 +26,8 @@ final class Guida {
     private let cartella = ProcessInfo.processInfo.environment["GIRO"] ?? NSTemporaryDirectory()
     private let breve = ProcessInfo.processInfo.environment["GIRO_BREVE"] == "si"
     private let vetrinaOra = ProcessInfo.processInfo.environment["GIRO_VETRINA"] ?? "no"
-    private let limite = Date().addingTimeInterval(15 * 60)
+    private let inizio = Date()
+    private let limite = Date().addingTimeInterval(18 * 60)
     private var appunti: [String] = []
     private var testi: [String] = []
     private var guai: [String] = []
@@ -36,6 +37,8 @@ final class Guida {
     private var muta = false
     /// L'ora che l'app deve credere: serve alle foto per l'App Store, che si fanno come se fosse mattina.
     private var ora: String?
+    /// Quanto è lento questo Mac: 1 se l'app si apre nel tempo solito, al massimo 2. I Mac in prestito a volte vanno a metà velocità.
+    private var passo = 1.0
 
     // MARK: - Il percorso
 
@@ -103,7 +106,7 @@ final class Guida {
             guard tocca("Cercami") else { return }
             pausa(2); guarda("cercami")
             scrivi("ramen"); pausa(2); guarda("cercami-scritto")
-            if tocca("Cerca ", attesa: 3) { pausa(12); guarda("cercami-trovati") }
+            if tocca("Cerca ") { pausa(12); guarda("cercami-trovati") }
         }
         tappa("Biglietti") {
             tocca("Biglietti"); pausa(1); guarda("biglietti")
@@ -212,30 +215,30 @@ final class Guida {
     private func vetrina() {
         ora = "09:41"
         tappa("Oggi") {
-            pausa(6); guarda("oggi")
-            if tocca("💶 Spese", attesa: 15) { pausa(2); guarda("spese") }
+            piena(6); guarda("oggi")
+            if tocca("💶 Spese") { pausa(2); guarda("spese") }
         }
         tappa("Programma") {
-            tocca("Programma"); pausa(3); guarda("programma")
+            tocca("Programma"); piena(3); guarda("programma")
             // Sugli schermi grandi la mappa è già accanto, e il pulsante non c'è.
-            if voci().contains(where: { $0.testo == "Mappa" }), tocca("Mappa") { pausa(8); guarda("mappa"); tocca("Elenco") }
-            if tocca("Tutti i giorni") { pausa(2); guarda("tutti-i-giorni") }
+            if voci().contains(where: { $0.testo == "Mappa" }), tocca("Mappa") { piena(8); guarda("mappa"); tocca("Elenco") }
+            if tocca("Tutti i giorni") { piena(2); guarda("tutti-i-giorni") }
         }
         tappa("Trasporti") {
             guard tocca("Trasporti"), tocca("Scegli la destinazione"), tocca("Città, via, stazione") else { return }
-            scrivi("tower"); pausa(5); guarda("mezzi-dove")
+            scrivi("tower"); piena(5); guarda("mezzi-dove")
             // Sull'iPhone la tastiera copre metà elenco: si prende il primo.
             guard tocca("Tower Bridge"), tocca("Cerca mezzi") else { return }
-            pausa(14); guarda("mezzi"); trascina(); pausa(2); guarda("mezzi-giu")
+            piena(14); guarda("mezzi"); trascina(); pausa(2); guarda("mezzi-giu")
         }
         tappa("Cercami") {
             guard tocca("Cercami") else { return }
             // I locali non hanno la foto: così in questa immagine non c'è niente di altri autori da citare (nei viaggi inventati le foto sono tutte libere).
             pausa(2); scrivi("ramen"); pausa(1)
-            if tocca("Cerca ", attesa: 3) { pausa(14); guarda("cercami") }
+            if tocca("Cerca ") { piena(14); guarda("cercami") }
         }
-        tappa("Esplora") { tocca("Esplora"); pausa(14); guarda("esplora") }
-        tappa("Biglietti") { tocca("Biglietti"); pausa(6); guarda("biglietti") }
+        tappa("Esplora") { tocca("Esplora"); piena(14); guarda("esplora") }
+        tappa("Biglietti") { tocca("Biglietti"); piena(6); guarda("biglietti") }
         tappa("Invita") { invita() }
         // Anche qui l'orologio resta sulle 9:41, perché sono foto per lo Store: si entra e si fotografa, senza cambiare niente.
         tappa("Viaggio in due") { viaggioInDue() }
@@ -246,14 +249,14 @@ final class Guida {
     private func ritocco() {
         ora = "09:41"
         tappa("Ritocco") {
-            pausa(6); guarda("oggi")
-            tocca("Programma"); pausa(3); guarda("programma")
+            piena(6); guarda("oggi")
+            tocca("Programma"); piena(3); guarda("programma")
             if tocca("Trasporti"), tocca("Scegli la destinazione"), tocca("Città, via, stazione") {
                 scrivi("tower"); pausa(4)
-                if tocca("Tower Bridge"), tocca("Cerca mezzi") { pausa(12); guarda("mezzi") }
+                if tocca("Tower Bridge"), tocca("Cerca mezzi") { piena(12); guarda("mezzi") }
             }
             tocca("Programma"); pausa(1)
-            if tocca("Tutti i giorni") { pausa(2); guarda("tutti-i-giorni"); tocca("Chiudi") }
+            if tocca("Tutti i giorni") { piena(2); guarda("tutti-i-giorni"); tocca("Chiudi") }
             invita()
         }
     }
@@ -264,13 +267,13 @@ final class Guida {
         guard tocca("Tutti i giorni"), tocca("Invita chi viene con te", scorri: 2) else { return }
         pausa(1); guarda("invita")
         guard tocca("Crea l'invito") else { return }
-        guard aspetta(["Aspetto chi hai invitato"], 25) else { guai.append("l'invito non si crea"); guarda("invito-non-creato"); return }
+        guard aspetta(["Aspetto chi hai invitato"], 45) else { guai.append("l'invito non si crea"); guarda("invito-non-creato"); return }
         pausa(2); guarda("invito")
         if !voci().contains(where: { $0.testo == "Codice dell'invito" }) { guai.append("il codice dell'invito non si vede") }
         if vetrinaOra != "ritocco", tocca("Manda l'invito") { pausa(3); guarda("invito-manda"); chiudiFinestra(); pausa(1) }
         // Il viaggio della prova non deve restare nello spazio comune: si smette subito, e gli si lascia il tempo di toglierlo.
         guard tocca("Smetti di condividere", scorri: 4), tocca("Smetti") else { return }
-        if !aspetta(["Crea l'invito"], 10) { guai.append("non si smette di condividere") }
+        if !aspetta(["Crea l'invito"], 20) { guai.append("non si smette di condividere") }
         pausa(5); guarda("invito-chiuso")
     }
 
@@ -278,10 +281,10 @@ final class Guida {
     private func viaggioInDue() {
         guard FileManager.default.fileExists(atPath: cartella + "/invito.viaggio") else { annota("nessun invito da provare"); return }
         ricevi("invito.viaggio", attesa: "Ti hanno invitato")
-        guard aspetta(["C'è già il telefono", "Ci sono già"], 25) else { guai.append("l'invito dell'Android non si apre"); guarda("invito-ricevuto-no"); return }
+        guard aspetta(["C'è già il telefono", "Ci sono già"], 45) else { guai.append("l'invito dell'Android non si apre"); guarda("invito-ricevuto-no"); return }
         guarda("invito-ricevuto")
         guard tocca("Entra nel viaggio") else { return }
-        guard aspetta(["Siete collegati"], 30) else { guai.append("non si entra nel viaggio dell'Android"); guarda("in-due-no"); return }
+        guard aspetta(["Siete collegati"], 45) else { guai.append("non si entra nel viaggio dell'Android"); guarda("in-due-no"); return }
         guarda("in-due"); pausa(5); guarda("in-due-giorni")
         guard tocca("Chiudi"), tocca("💶 Spese", attesa: 15) else { return }
         pausa(1); guarda("in-due-spese")
@@ -306,8 +309,9 @@ final class Guida {
     private func ricevi(_ nome: String, attesa: String = "Ti hanno mandato") {
         guard #available(iOS 16.4, *) else { return }
         let file = URL(fileURLWithPath: cartella + "/" + nome)
-        XCUIDevice.shared.system.open(file); pausa(4); permessi()
-        if trova(attesa) == nil { annota("il telefono non lo passa all'app: glielo do io"); app.open(file); pausa(4) }
+        XCUIDevice.shared.system.open(file)
+        if !aspetta([attesa], 15) { annota("il telefono non lo passa all'app: glielo do io"); app.open(file); pausa(4) }
+        pausa(2)
     }
 
     /// Un tocco fuori dalle caselle, su [testo]: la tastiera dei numeri deve sparire.
@@ -330,8 +334,11 @@ final class Guida {
         tappaOra = nome; muta = false; annota("--- \(nome)")
         app.launchEnvironment["VIAGGIO_ORA"] = ora
         let via = Date(); app.launch()
-        while trova("Oggi") == nil && Date().timeIntervalSince(via) < 25 { pausa(0.3); permessi() }
-        annota(String(format: "aperta in %.1f s", Date().timeIntervalSince(via)))
+        // La prima apertura in assoluto può durare mezzo minuto anche su un Mac normale. Se invece l'app si è chiusa, non si aspetta.
+        while trova("Oggi") == nil && app.state != .notRunning && Date().timeIntervalSince(via) < 60 { pausa(0.3); permessi() }
+        let durata = Date().timeIntervalSince(via)
+        passo = min(2, max(1, durata / 6))
+        annota(String(format: "aperta in %.1f s", durata))
         lavoro(); viva()
     }
 
@@ -343,11 +350,20 @@ final class Guida {
     }
 
     private func annota(_ riga: String) {
-        appunti.append(String(format: "%7.1f  ", 900 - limite.timeIntervalSinceNow) + riga)
+        appunti.append(String(format: "%7.1f  ", Date().timeIntervalSince(inizio)) + riga)
         try? appunti.joined(separator: "\n").write(toFile: cartella + "/giro.txt", atomically: false, encoding: .utf8)
     }
 
     private func pausa(_ secondi: TimeInterval) { Thread.sleep(forTimeInterval: secondi) }
+
+    /// Per le foto dello Store: il tempo solito, un po' di più se il Mac è lento, e poi finché la pagina non ha smesso di cercare.
+    private func piena(_ secondi: TimeInterval) {
+        pausa(secondi * passo)
+        let scadenza = Date().addingTimeInterval(45)
+        var tardi = false
+        while voci().contains(where: { $0.testo.contains("Cerco ") || $0.testo.contains("Calcolo i tragitti") }) && Date() < scadenza { tardi = true; pausa(1) }
+        if tardi { annota("la pagina ci ha messo più del solito"); pausa(5) }
+    }
 
     private func foto(_ nome: String) {
         numero += 1
@@ -394,9 +410,10 @@ final class Guida {
         return visibili.filter { $0.testo.range(of: testo, options: .caseInsensitive) != nil }.min { $0.testo.count < $1.testo.count }
     }
 
+    /// Cerca la scritta e la tocca. Se non c'è ancora aspetta [attesa] secondi, contati da quando ha finito di scorrere; se c'è già non si perde tempo.
     @discardableResult
-    private func tocca(_ testo: String, attesa: TimeInterval = 5, scorri: Int = 0, prima: Bool = false) -> Bool {
-        let scadenza = Date().addingTimeInterval(attesa)
+    private func tocca(_ testo: String, attesa: TimeInterval = 15, scorri: Int = 0, prima: Bool = false) -> Bool {
+        var scadenza = Date().addingTimeInterval(attesa)
         var giri = 0
         while true {
             if let v = trova(testo, prima: prima) {
@@ -404,7 +421,7 @@ final class Guida {
                 if giri < scorri && v.centro.y > schermo.height * 0.78 { giri += 1; trascina(CGVector(dx: 0.5, dy: 0.6), CGVector(dx: 0.5, dy: 0.42)); pausa(0.6); continue }
                 premi(v.centro); annota("tocco «\(testo)»"); pausa(1); permessi(); return true
             }
-            if giri < scorri { giri += 1; trascina(); pausa(0.6) } else if Date() < scadenza { pausa(0.5); permessi() } else { break }
+            if giri < scorri { giri += 1; trascina(); pausa(0.6); scadenza = Date().addingTimeInterval(attesa) } else if Date() < scadenza && app.state != .notRunning { pausa(0.5); permessi() } else { break }
         }
         annota("MANCA «\(testo)»"); guai.append("manca «\(testo)» in \(tappaOra)"); guarda("manca"); return false
     }
@@ -415,7 +432,7 @@ final class Guida {
         repeat {
             for s in scritte where trova(s) != nil { return true }
             pausa(0.5); permessi()
-        } while Date() < scadenza
+        } while Date() < scadenza && app.state != .notRunning
         annota("NON COMPARE " + scritte.joined(separator: " / ")); return false
     }
 
@@ -429,7 +446,7 @@ final class Guida {
 
     /// Scrive con la tastiera di iPhone, un tasto alla volta. La prima volta iPhone ci mette sopra un suggerimento da chiudere.
     private func scrivi(_ parola: String) {
-        let scadenza = Date().addingTimeInterval(8)
+        let scadenza = Date().addingTimeInterval(15)
         var tasti: [Voce] = []
         while tasti.isEmpty && Date() < scadenza {
             let tutte = voci()
@@ -469,27 +486,33 @@ final class Guida {
     }
 
     /// Risponde alla pagina del calendario, che è di un altro programma, e guarda se si torna a quella del volo.
+    /// Su un Mac lento un tocco può arrivare prima della pagina, o prima della domanda: allora si rifà da capo, al massimo tre volte. Nella pagina del volo, in quei punti, non c'è niente da toccare.
     private func chiudiCalendario(con tasto: String) -> Bool {
-        let bordo = bordoDelCalendario()
-        let punto: CGPoint
-        if let v = voci().last(where: { $0.tipo == .button && $0.testo == tasto && $0.dove.minY < schermo.height * 0.3 }) {
-            punto = CGPoint(x: v.centro.x + bordo.x, y: v.centro.y + bordo.y)
-        } else if schermo.width > 700 {
-            // Sull'iPad sta in una finestra al centro e non dà nessuna scritta: si tocca dove sono i due pulsanti.
-            punto = CGPoint(x: schermo.midX + (tasto == "Fine" ? 155 : -155), y: schermo.midY - 312)
-        } else { annota("MANCA «\(tasto)» nel calendario"); return false }
-        premi(punto); annota(String(format: "tocco nel calendario a %.0f,%.0f: ", punto.x, punto.y) + tasto)
         let via = Date()
-        var risposto = false
-        while Date().timeIntervalSince(via) < 10 {
-            pausa(1)
-            if trova("Aggiungi al calendario") != nil { annota(String(format: "di nuovo sul volo in %.1f s", Date().timeIntervalSince(via))); return true }
-            if risposto || tasto == "Fine" { continue }
-            // Chi rinuncia deve confermare. Mentre lo chiede, iPhone può non dare più l'elenco delle scritte: allora si tocca dove compare il pulsante.
-            risposto = true; guarda("calendario-conferma")
-            if let c = trova("Non salvare", bottone: true) {
-                premi(CGPoint(x: c.centro.x + bordo.x, y: c.centro.y + bordo.y)); annota("confermo con «\(c.testo)»")
-            } else { premi(CGPoint(x: punto.x + 85, y: punto.y + 97)); annota("confermo dove compare il pulsante") }
+        var bordo = CGPoint.zero
+        var punto: CGPoint?
+        for giro in 1...3 {
+            let bordoOra = bordoDelCalendario()
+            if let v = voci().last(where: { $0.tipo == .button && $0.testo == tasto && $0.dove.minY < schermo.height * 0.3 }) {
+                bordo = bordoOra
+                punto = CGPoint(x: v.centro.x + bordo.x, y: v.centro.y + bordo.y)
+            } else if schermo.width > 700 {
+                // Sull'iPad sta in una finestra al centro e non dà nessuna scritta: si tocca dove sono i due pulsanti.
+                punto = CGPoint(x: schermo.midX + (tasto == "Fine" ? 155 : -155), y: schermo.midY - 312)
+            }
+            guard let p = punto else { annota("non vedo ancora «\(tasto)» nel calendario"); pausa(4); continue }
+            premi(p); annota(String(format: "tocco nel calendario a %.0f,%.0f: ", p.x, p.y) + tasto)
+            for attimo in 1...9 {
+                pausa(1)
+                if trova("Aggiungi al calendario") != nil { annota(String(format: "di nuovo sul volo in %.1f s", Date().timeIntervalSince(via))); return true }
+                // Chi rinuncia deve confermare: ci si prova subito, e poi ogni tre secondi.
+                if tasto == "Fine" || attimo % 3 != 1 { continue }
+                if giro == 1 && attimo == 1 { guarda("calendario-conferma") }
+                // Mentre lo chiede, iPhone può non dare più l'elenco delle scritte: allora si tocca dove compare il pulsante.
+                if let c = trova("Non salvare", bottone: true) {
+                    premi(CGPoint(x: c.centro.x + bordo.x, y: c.centro.y + bordo.y)); annota("confermo con «\(c.testo)»")
+                } else { premi(CGPoint(x: p.x + 85, y: p.y + 97)); annota("confermo dove compare il pulsante") }
+            }
         }
         return false
     }

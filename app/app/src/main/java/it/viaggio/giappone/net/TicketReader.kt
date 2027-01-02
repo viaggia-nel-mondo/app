@@ -98,7 +98,7 @@ class TicketReader(private val ctx: Context, private val home: String) {
         val today = LocalDate.now()
         val px = IntArray(b.width * b.height); b.getPixels(px, 0, b.width, 0, 0, b.width, b.height)
         val codes = Barcodes.of(px, b.width, b.height).ifEmpty { shrink(b, 900)?.let { s -> val q = IntArray(s.width * s.height); s.getPixels(q, 0, s.width, 0, 0, s.width, s.height); Barcodes.of(q, s.width, s.height) }.orEmpty() }
-        val bits = text(b); val text = bits.joinToString("\n") { it.text }; val seen = TicketText.read(bits, today, home, ::id)
+        val bits = Paper.clean(text(b), today); val text = bits.joinToString("\n") { it.text }; val seen = TicketText.read(bits, today, home, ::id)
         // La conferma di un hotel può avere un codice suo; una carta d'imbarco o un treno invece non sono mai un hotel.
         if (codes.none { BoardingPass.looks(it.text) } && seen.none { it.kind == TicketKind.VOLO || it.kind == TicketKind.TRENO && it.number.isNotBlank() }) StayText.read(bits, today).takeIf { it.isNotEmpty() }?.let { return Result(emptyList(), true, it) }
         val image = TicketFiles.save(ctx, ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, 92, it) }.toByteArray(), "jpg")

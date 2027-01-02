@@ -100,6 +100,15 @@ fun Context.open(url: String) {
     try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: ActivityNotFoundException) {}
 }
 
+/** Da dove arrivano gli orari e dove si legge il codice dell'app: Transitous li dà gratis alle app che citano le fonti e hanno il codice pubblico. */
+@Composable
+internal fun OpenLinks(more: @Composable () -> Unit = {}) = FlowRow {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    TextButton({ ctx.open("https://transitous.org/sources/") }) { Text("Fonti degli orari") }
+    TextButton({ ctx.open("https://github.com/viaggia-nel-mondo/app") }) { Text("Codice dell'app") }
+    more()
+}
+
 /** Un messaggio a chi fa l'app, dalla posta di chi scrive. Versione e telefono servono a capire un problema: si vedono in fondo al testo e si possono togliere. */
 fun Context.writeUs() {
     val app = getString(R.string.app_name); val end = "\n\n\n—\n$app ${BuildConfig.VERSION_NAME}, Android ${android.os.Build.VERSION.RELEASE}, ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"

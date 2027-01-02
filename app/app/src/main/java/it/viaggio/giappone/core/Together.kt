@@ -20,7 +20,7 @@ data class Invite(val key: String, val title: String = "") {
     val line get() = "VIAGGIO-INVITO:1:$key"
     /** Le parole che lo accompagnano. [file]: c'è anche il file da toccare, altrimenti basta copiare il messaggio. */
     fun message(file: Boolean = true) = "👥 Organizziamo insieme il viaggio «${title.ifBlank { "in due" }}»: quello che cambia uno lo vede anche l'altro.\n\n" +
-        (if (file) "Apri il file con l'app Viaggia nel mondo, dalla versione 3.0. Se non si apre copia" else "Serve l'app Viaggia nel mondo, dalla versione 3.0. Copia") + " tutto questo messaggio, poi nell'app vai in Impostazioni e tocca «Ho ricevuto un invito».\n\n$line"
+        (if (file) "Apri il file con l'app Viaggia nel mondo (VNM sotto l'icona), dalla versione 3.0. Se non si apre copia" else "Serve l'app Viaggia nel mondo, dalla versione 3.0. Copia") + " tutto questo messaggio, poi nell'app vai in Impostazioni e tocca «Ho ricevuto un invito».\n\n$line"
 
     companion object {
         private const val MARK = "viaggio-invito"; const val NAME = 60

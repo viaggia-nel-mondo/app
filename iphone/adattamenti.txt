@@ -113,7 +113,7 @@
 ++ Step("📋 Una mail di conferma o un luogo") {
 
 -- Small("1. Apri la mail.\n2. Seleziona tutto il testo e tocca Condividi. Se c'è un PDF allegato, condividi quello.\n3. Scegli Viaggia nel mondo: l'app lo legge e ti fa controllare.")
-++ ponte.Incolla(vm); Small("Se la mail ha un PDF allegato aprilo, tocca Condividi e poi Viaggia nel mondo, oppure salvalo in File e aggiungilo da Prenotazioni.")
+++ ponte.Incolla(vm); Small("Se la mail ha un PDF allegato aprilo, tocca Condividi e poi VNM, cioè quest'app. Oppure salvalo in File e aggiungilo da Prenotazioni.")
 
 -- Seleziona tutto il testo e tocca Condividi. Se c'è un PDF allegato, condividi quello.\n3. Scegli Viaggia nel mondo: l'app lo legge e ti fa controllare.
 ++ Seleziona tutto il testo e tocca Copia.\n3. Torna qui e tocca Incolla: l'app lo legge e ti fa controllare.
@@ -199,6 +199,9 @@
 
 -- nelle impostazioni di Android: tocca
 ++ nelle impostazioni dell'iPhone: tocca
+
+-- Accendi qui le notifiche di Viaggia nel mondo, poi torna nell'app.
+++ Accendi qui le notifiche, poi torna nell'app.
 
 # ---------------------------------------------------------------- pezzi comuni
 
@@ -394,6 +397,10 @@
 @@ ui/TogetherScreen.kt
 -- su tutti e due i telefoni, Android o iPhone.
 ++ su tutti e due i telefoni, di qualunque marca siano.
+
+# Nei menu di iPhone l'app si chiama come sotto l'icona, VNM; su Android lì c'è il nome intero.
+-- aprilo con Viaggia nel mondo.
+++ aprilo con VNM, cioè quest'app.
 
 # Nelle foto per l'App Store l'orologio dell'app è fermo alle 9:41, quello dell'altro telefono no: si sposta anche l'ora che arriva da lui. Nelle versioni vere lo spostamento è sempre zero.
 @@ ui/TogetherScreen.kt x2 ios

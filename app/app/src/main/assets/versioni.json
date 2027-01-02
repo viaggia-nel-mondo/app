@@ -1,5 +1,21 @@
 [
   {
+    "v": "3.0.2",
+    "data": "2 gennaio 2027",
+    "titolo": "Il treno letto giusto",
+    "nuovo": [
+      "Sotto gli orari dei mezzi e in Impostazioni ci sono due collegamenti: \"Fonti degli orari\", per sapere da dove arrivano, e \"Codice dell'app\", che chiunque può leggere"
+    ],
+    "corretto": [
+      "Biglietti dello Shinkansen: ora l'app legge le stazioni di partenza e di arrivo, gli orari, il numero di prenotazione e il posto con la sua lettera, per esempio 8E. Se ne avevi già salvato uno sbagliato, caricalo di nuovo: si corregge quello, non se ne aggiunge un altro",
+      "Un biglietto o un hotel stampati dal browser in PDF prendevano il giorno e l'ora della stampa, scritti in cima alla pagina, al posto di quelli del viaggio",
+      "Il codice scritto sotto al QR di un treno poteva essere scambiato per un volo",
+      "Venezia, Merano e Domodossola, scritte da sole su un biglietto del treno, non venivano riconosciute come stazioni",
+      "La pagina Trasporti aggiorna gli orari ogni 5 minuti, per non pesare sul servizio gratuito che li fornisce",
+      "Il messaggio che accompagna l'invito al viaggio in due dice che sotto l'icona l'app si chiama VNM"
+    ]
+  },
+  {
     "v": "3.0.1",
     "data": "31 dicembre 2026",
     "titolo": "Dove sei lo sai solo tu",

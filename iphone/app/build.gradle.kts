@@ -10,7 +10,7 @@ fun copia(nome: String, ios: Boolean) = tasks.register<CopiaAndroid>("copia$nome
 }
 val copiaIphone = copia("Iphone", true); val copiaPc = copia("Pc", false)
 val risorse = tasks.register<Risorse>("risorse") { from = android.resolve("res"); into = layout.buildDirectory.dir("risorse") }
-val dati = tasks.register<DatiCostruzione>("datiCostruzione") { version = "3.0"; contact = "infoviaggianelmondo@gmail.com"; room = providers.environmentVariable("STANZA").orElse(""); seal = providers.environmentVariable("COPIE_KEY").orElse("0".repeat(64)); into = layout.buildDirectory.dir("dati") }
+val dati = tasks.register<DatiCostruzione>("datiCostruzione") { version = "3.0.2"; contact = "infoviaggianelmondo@gmail.com"; room = providers.environmentVariable("STANZA").orElse(""); seal = providers.environmentVariable("COPIE_KEY").orElse("3eafe77787bfa4e86dae5b8cc8e50abdb7f0e57a245793986c726bd3eef887c5"); into = layout.buildDirectory.dir("dati") }
 
 kotlin {
     jvm("pc")

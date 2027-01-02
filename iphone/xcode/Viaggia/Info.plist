@@ -8,7 +8,7 @@
 	<array>
 		<string>it</string>
 	</array>
-	<!-- Sotto l'icona c'è il nome corto, come su Android. -->
+	<!-- Sotto l'icona c'è il nome corto. -->
 	<key>CFBundleDisplayName</key>
 	<string>VNM</string>
 	<key>CFBundleName</key>

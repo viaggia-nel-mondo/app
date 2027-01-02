@@ -7,7 +7,7 @@
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
-	<!-- La posizione e le parole cercate vanno ai servizi di mappe, orari e meteo, solo per avere la risposta. Noi non le riceviamo: le dichiariamo lo stesso, come su Google Play. -->
+	<!-- La posizione e le parole cercate vanno ai servizi di mappe, orari e meteo, solo per avere la risposta. Noi non le riceviamo: le dichiariamo lo stesso. -->
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
 		<dict>

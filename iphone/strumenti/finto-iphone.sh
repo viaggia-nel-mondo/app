@@ -136,7 +136,7 @@ giro() {
     xcrun simctl privacy "$1" grant location "$APP"
     xcrun simctl addmedia "$1" prova/dati/biglietto.png
     export TEST_RUNNER_GIRO="$dove" TEST_RUNNER_GIRO_BREVE="$3"
-    entro 1260 xcodebuild test-without-building "${COSE[@]}" -destination "platform=iOS Simulator,id=$1" -parallel-testing-enabled NO -resultBundlePath "$LAVORO/$2.xcresult" > "$dove/xcodebuild.log" 2>&1
+    entro 1440 xcodebuild test-without-building "${COSE[@]}" -destination "platform=iOS Simulator,id=$1" -parallel-testing-enabled NO -resultBundlePath "$LAVORO/$2.xcresult" > "$dove/xcodebuild.log" 2>&1
     esito=$?
     if [ "$MODO" = ritocco ]; then registro "$1" 3m > "$dove/telefono.log"; else registro "$1" 20m > "$dove/telefono.log"; fi
     dico "Giro $2: $(ls "$dove/foto" 2> /dev/null | wc -l | tr -d ' ') foto, esito $esito"
